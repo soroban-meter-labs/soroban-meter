@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "tool": "soroban-meter",
+  "network": "testnet",
+  "rpcUrl": "https://soroban-testnet.stellar.org",
+  "generatedAt": "2026-12-11T16:26:27.545Z",
+  "scenarios": [
+    {
+      "name": "xlm.balance",
+      "ok": true,
+      "error": null,
+      "cpuInsns": 141406,
+      "memBytes": null,
+      "readBytes": 144,
+      "writeBytes": 0,
+      "readOnlyEntries": 2,
+      "readWriteEntries": 0,
+      "minResourceFee": 7166,
+      "latestLedger": 6196547
+    }
+  ]
+}
