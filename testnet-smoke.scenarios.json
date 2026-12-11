@@ -1,0 +1,9 @@
+{
+  "network": "testnet",
+  "scenarios": [
+    {
+      "name": "xlm.balance",
+      "transaction": "AAAAAgAAAACg9x5U2szgMEG5J4aFSh3OxwJtMUzXOwOzwKVFhmrCagAAAGQAXo0wAAAAAQAAAAAAAAAAAAAAAQAAAAAAAAAYAAAAAAAAAAHXkotywnA8z+r365/0701QSlWouXn8m0UOoshCtNHOYQAAAAdiYWxhbmNlAAAAAAEAAAASAAAAAAAAAACg9x5U2szgMEG5J4aFSh3OxwJtMUzXOwOzwKVFhmrCagAAAAAAAAAAAAAAAA=="
+    }
+  ]
+}

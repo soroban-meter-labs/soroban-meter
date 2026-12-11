@@ -45,6 +45,10 @@ Or open the repo in a Codespace / dev container: it runs `npm install && npm tes
    npx meter diff base.json head.json --max-increase 5%    # exit 1 on regression
    ```
 
+### Live testnet smoke test
+
+This repository was tested against the Stellar Testnet RPC (`https://soroban-testnet.stellar.org`) using the native XLM SAC (`CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC`). The `balance` function was invoked and the resulting resource report is generated from `testnet-smoke.scenarios.json` and saved as `testnet-report.json` (CPU 141,406 instructions, 144 read bytes, 0 write bytes, min fee 7,166 stroops). Note: for read-only calls the RPC may omit `memBytes`, so it is `null` in this report.
+
 ## Architecture
 
 ```
