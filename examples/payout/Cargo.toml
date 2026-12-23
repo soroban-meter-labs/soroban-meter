@@ -1,0 +1,28 @@
+[package]
+name = "payout"
+version = "0.0.0"
+edition = "2021"
+publish = false
+
+[lib]
+crate-type = ["lib", "cdylib"]
+doctest = false
+
+[dependencies]
+soroban-sdk = "30"
+
+[dev-dependencies]
+soroban-sdk = { version = "30", features = ["testutils"] }
+
+[profile.release]
+opt-level = "z"
+overflow-checks = true
+debug = 0
+strip = "symbols"
+debug-assertions = false
+panic = "abort"
+codegen-units = 1
+lto = true
+
+# Not part of any workspace, so it builds the same wherever it is copied.
+[workspace]

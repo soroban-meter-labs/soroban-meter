@@ -23,11 +23,10 @@ The first release. Measuring and comparing should be correct and safe before any
 
 ## Capacity testing (experimental)
 
-Tools that compare costs measure a call at the input sizes you give them. The question here is different: how large can the input get before the call no longer fits in a transaction? `meter capacity` searches for that size. See [capacity testing](docs/capacity.md) for how it works, what was tested and what it does not check.
+Tools that compare costs measure a call at the input sizes you give them. The question here is different: how large can the input get before the call no longer fits in a transaction? `meter capacity` searches for that size. See [capacity testing](docs/capacity.md) for how it works, what was tested and what it does not check, and the [payout example](examples/payout/README.md) to try it.
 
 It gave the same boundary as real testnet submissions for two test contracts. What is not known yet is whether developers want it, and how well it does on larger contracts. Next steps, all *ideas*:
 
-- An example contract in Rust, with its capacity file
 - Check transaction size, memory and disk read entries too
 - Run it from the GitHub Action
 

@@ -4,7 +4,7 @@ How to work on soroban-meter itself. For claiming issues and pull request rules,
 
 ## Set up
 
-You need git and Node 22 or newer. You do not need Rust, stellar-cli or a Stellar account: tests run offline.
+You need git and Node 22 or newer. You do not need Rust, stellar-cli or a Stellar account: `npm test` runs offline. Only the example contract in `examples/payout` needs Rust; CI tests it separately.
 
 These commands work in Git Bash on Windows and in a Linux shell:
 

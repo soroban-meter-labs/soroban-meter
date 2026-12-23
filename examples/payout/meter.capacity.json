@@ -1,0 +1,6 @@
+{
+  "network": "testnet",
+  "capacity": [
+    { "name": "payout.pay", "from": 1, "to": 199, "atLeast": 50, "build": ["node", "build-transaction.mjs", "{size}"] }
+  ]
+}

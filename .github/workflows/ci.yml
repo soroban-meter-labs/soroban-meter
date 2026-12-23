@@ -24,6 +24,16 @@ jobs:
       - run: npm run check:docs
       - name: Demo runs from committed fixtures
         run: npm run demo
+  example-contract:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: examples/payout
+    steps:
+      - uses: actions/checkout@v7
+      - run: rustup toolchain install stable --profile minimal --component rustfmt
+      - run: cargo +stable fmt --check
+      - run: cargo +stable test --locked
   audit:
     runs-on: ubuntu-latest
     steps:
