@@ -17,11 +17,13 @@ All notable changes are recorded here. Format: [Keep a Changelog](https://keepac
 - `cli`: `meter run`, `meter show`, `meter diff`.
 - `action`: composite GitHub Action.
 - CI: a weekly OpenSSF Scorecard run. The result is a workflow artifact and is not published.
+- Docs: concepts and glossary, FAQ, and design decisions.
 - Docs: a testnet tutorial that measures a state-changing call and catches a regression.
 - Documentation, CI, contributor tooling and 40 scoped issues.
 - Docs: tested instructions for running `meter` from a clone. The `npx meter` instructions are gone, because that npm name belongs to an unrelated package.
 - `core`: `readOnlyEntries` and `readWriteEntries`, the number of ledger entries a call reads and writes, decoded from the footprint by `decodeFootprintCounts`. Both are in `METRICS`, so `meter diff --metrics` can gate on them (#14).
 - `rpc`: retry delays get 50% to 150% random jitter, so parallel runs hitting a rate limit spread their retries out. `simulateTransaction` takes a `random` option to make the jitter deterministic in tests (#18).
+- `ISSUES.md` is generated from GitHub and separates open and closed issues.
 
 ### Fixed
 - `core`: `diffReports` (and `meter diff`) no longer passes when a scenario that is missing from the baseline failed in head.
