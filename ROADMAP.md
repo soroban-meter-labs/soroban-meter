@@ -12,6 +12,7 @@ The first release. Measuring and comparing should be correct and safe before any
 - Report scenarios that already failed in the baseline ([#11](https://github.com/soroban-meter-labs/soroban-meter/issues/11))
 - Validate metric types when loading a report ([#10](https://github.com/soroban-meter-labs/soroban-meter/issues/10))
 - Notice when two reports come from different networks ([#56](https://github.com/soroban-meter-labs/soroban-meter/issues/56))
+- Fail when a comparison compared nothing ([#93](https://github.com/soroban-meter-labs/soroban-meter/issues/93))
 - Publish the CLI to npm (*idea*)
 
 ## v0.2: easier to set up
@@ -20,6 +21,7 @@ The first release. Measuring and comparing should be correct and safe before any
 - Build scenario transactions with stellar-cli ([#40](https://github.com/soroban-meter-labs/soroban-meter/issues/40))
 - Custom HTTP headers for RPC providers ([#21](https://github.com/soroban-meter-labs/soroban-meter/issues/21))
 - JSON output for `meter diff` ([#37](https://github.com/soroban-meter-labs/soroban-meter/issues/37))
+- A threshold for each metric in `meter diff` ([#106](https://github.com/soroban-meter-labs/soroban-meter/issues/106))
 
 ## v0.3: clearer results
 
@@ -28,12 +30,14 @@ The first release. Measuring and comparing should be correct and safe before any
 - Outputs and the report artifact from the GitHub Action ([#61](https://github.com/soroban-meter-labs/soroban-meter/issues/61), [#42](https://github.com/soroban-meter-labs/soroban-meter/issues/42))
 - Ledger entries and event size in report tables ([#82](https://github.com/soroban-meter-labs/soroban-meter/issues/82))
 - Transaction size in `meter capacity` ([#83](https://github.com/soroban-meter-labs/soroban-meter/issues/83)), and running it from the Action ([#84](https://github.com/soroban-meter-labs/soroban-meter/issues/84))
+- Compare capacity with an earlier result ([#111](https://github.com/soroban-meter-labs/soroban-meter/issues/111)), and check disk reads ([#110](https://github.com/soroban-meter-labs/soroban-meter/issues/110))
+- More example contracts in Rust ([#115](https://github.com/soroban-meter-labs/soroban-meter/issues/115), [#116](https://github.com/soroban-meter-labs/soroban-meter/issues/116), [#117](https://github.com/soroban-meter-labs/soroban-meter/issues/117))
 
 ## Capacity testing (experimental)
 
 Tools that compare costs measure a call at the input sizes you give them. The question here is different: how large can the input get before the call no longer fits in a transaction? `meter capacity` searches for that size. See [capacity testing](docs/capacity.md) for how it works, what was tested and what it does not check, and the [payout example](examples/payout/README.md) to try it.
 
-It gave the same boundary as real testnet submissions for two test contracts. What is not known yet is whether developers want it, and how well it does on larger contracts. The next steps are in v0.3. Checking memory and disk read entries is an *idea*.
+It gave the same boundary as real testnet submissions for two test contracts. What is not known yet is whether developers want it, and how well it does on larger contracts. The next steps are in v0.3. Checking memory is an *idea*.
 
 ## Not planned
 
