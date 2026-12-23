@@ -4,3 +4,4 @@ base.json
 head.json
 .env
 meter.scenarios.json
+reports/

@@ -9,7 +9,7 @@ for (const name of readdirSync('packages')) {
   if (!existsSync(join('docs', `module-${name}.md`))) problems.push(`missing docs/module-${name}.md`);
 }
 
-const markdownFiles = ['README.md', 'CONTRIBUTING.md', 'ISSUES.md', ...readdirSync('docs').map((f) => join('docs', f))].filter(
+const markdownFiles = ['README.md', 'CONTRIBUTING.md', 'ISSUES.md', 'ROADMAP.md', ...readdirSync('docs').map((f) => join('docs', f))].filter(
   (f) => f.endsWith('.md') && existsSync(f),
 );
 

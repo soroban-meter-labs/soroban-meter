@@ -95,7 +95,7 @@ CLI exit codes: `0` success, `1` failed scenario or regression, `2` usage or inp
 
 ## Docs
 
-[Install](docs/install.md) · [Configuration](docs/configuration.md) · [Troubleshooting](docs/troubleshooting.md) · [Architecture](docs/architecture.md) · [CONTRIBUTING](CONTRIBUTING.md) · [ISSUES](ISSUES.md) · [CHANGELOG](CHANGELOG.md)
+[Install](docs/install.md) · [Configuration](docs/configuration.md) · [Troubleshooting](docs/troubleshooting.md) · [Architecture](docs/architecture.md) · [Comparison with other tools](docs/comparison.md) · [Development](docs/DEVELOPMENT.md) · [ROADMAP](ROADMAP.md) · [CONTRIBUTING](CONTRIBUTING.md) · [ISSUES](ISSUES.md) · [CHANGELOG](CHANGELOG.md)
 
 ## Contributing
 

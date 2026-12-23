@@ -15,7 +15,7 @@ npm test            # all suites, offline (uses a local mock RPC server)
 npm run check:docs  # every module has a docs page, relative links resolve
 ```
 
-Work on one module with `node --test packages/core/test`.
+Work on one module with `node --test packages/core/test`. The [development guide](docs/DEVELOPMENT.md) covers setup, common changes and testing, and the [roadmap](ROADMAP.md) says what is planned.
 
 ## Module map
 
@@ -46,6 +46,6 @@ Modules talk to each other only through their `src/index.js` exports.
 
 ## Reviews
 
-Maintainers aim to respond within a few days. Please respond to review comments promptly.
+The project has one maintainer, [@frankrichard99](https://github.com/frankrichard99), who reviews and merges every pull request. The aim is a first reply within 3 days and a review of a ready pull request within 5 days. Please respond to review comments promptly.
 
 By contributing you agree to follow our [Code of Conduct](CODE_OF_CONDUCT.md).
