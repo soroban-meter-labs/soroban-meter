@@ -7,6 +7,7 @@ Package `@soroban-meter/rpc` in `packages/rpc`. The only package that uses the n
 | Export | Purpose |
 | --- | --- |
 | `simulateTransaction({ rpcUrl, transaction, instructionLeeway, timeoutMs, retries, retryDelayMs, fetchImpl, random })` | Send one `simulateTransaction` JSON-RPC request and return its `result`. |
+| `getNetworkLimits({ rpcUrl, ... })` | Read the network's current per-transaction limits: `cpuInsns`, `readBytes`, `writeBytes`, `readWriteEntries`, `footprintEntries` and `eventBytes`. Throws if the RPC leaves one out. Takes the same timeout and retry options. |
 | `RpcError` | Error with `status`, `code` and `retryable`. |
 | `NETWORKS` | Network presets (`testnet` has a public RPC URL; `mainnet` does not). |
 | `resolveRpcUrl({ network, rpcUrl })` | An explicit URL wins, otherwise the preset, otherwise an error. |
