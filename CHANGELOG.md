@@ -7,6 +7,7 @@ All notable changes are recorded here. Format: [Keep a Changelog](https://keepac
 ### Added
 - `core`: `parseSimulation`, `decodeResourceTail`, report creation and validation, `diffReports`.
 - `rpc`: `simulateTransaction` client with timeouts and retries, `testnet` preset.
+- Docs: roadmap, development guide and a comparison with other Soroban cost tools.
 - `report`: plain-text and Markdown renderers.
 - `cli`: `meter run`, `meter show`, `meter diff`.
 - `action`: composite GitHub Action.
