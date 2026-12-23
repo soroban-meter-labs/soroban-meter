@@ -8,10 +8,20 @@ soroban-meter needs **Node 22 or newer** and has no runtime dependencies.
 git clone https://github.com/soroban-meter-labs/soroban-meter
 cd soroban-meter
 npm install
-npx meter --version
+node packages/cli/bin/meter.js --version
 ```
 
-`npm install` links the workspace packages together; it downloads nothing else. Use `npx meter ...` inside the repo, or call `node packages/cli/bin/meter.js ...` directly.
+`npm install` links the workspace packages together; it downloads nothing else.
+
+To use it from another folder, such as your contract's, give the path to the clone:
+
+```bash
+node ../soroban-meter/packages/cli/bin/meter.js run meter.scenarios.json
+```
+
+Where these docs write `meter ...`, run `node <path to your clone>/packages/cli/bin/meter.js ...`.
+
+**Do not run `npx meter`.** soroban-meter is not published to npm yet, and the npm package named `meter` is an unrelated project.
 
 ## What you also need to measure a real contract
 
