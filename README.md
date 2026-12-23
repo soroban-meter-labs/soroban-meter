@@ -25,6 +25,8 @@ Or open the repo in a Codespace / dev container: it runs `npm install && npm tes
 
 ### Measure a real contract
 
+For a full example from an empty folder, follow the [testnet tutorial](docs/tutorial-testnet.md). In short:
+
 1. Build the transaction for one call with stellar-cli (check `stellar contract invoke --help` for your version):
 
    ```bash

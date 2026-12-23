@@ -10,6 +10,7 @@ All notable changes are recorded here. Format: [Keep a Changelog](https://keepac
 - `report`: plain-text and Markdown renderers.
 - `cli`: `meter run`, `meter show`, `meter diff`.
 - `action`: composite GitHub Action.
+- Docs: a testnet tutorial that measures a state-changing call and catches a regression.
 - Documentation, CI, contributor tooling and 40 scoped issues.
 - `core`: `readOnlyEntries` and `readWriteEntries`, the number of ledger entries a call reads and writes, decoded from the footprint by `decodeFootprintCounts`. Both are in `METRICS`, so `meter diff --metrics` can gate on them (#14).
 - `rpc`: retry delays get 50% to 150% random jitter, so parallel runs hitting a rate limit spread their retries out. `simulateTransaction` takes a `random` option to make the jitter deterministic in tests (#18).
