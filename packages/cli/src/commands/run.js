@@ -2,7 +2,7 @@ import { parseArgs } from 'node:util';
 import { existsSync, writeFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { createReport, parseSimulation } from '@soroban-meter/core';
-import { resolveRpcUrl, simulateTransaction } from '@soroban-meter/rpc';
+import { redactUrl, resolveRpcUrl, simulateTransaction } from '@soroban-meter/rpc';
 import { renderReportTable } from '@soroban-meter/report';
 import { UsageError } from '../errors.js';
 import { loadScenarios } from '../config.js';
@@ -63,7 +63,7 @@ export async function runCommand(args, io) {
     }
   }
 
-  const report = createReport({ network, rpcUrl, scenarios: results });
+  const report = createReport({ network, rpcUrl: redactUrl(rpcUrl), scenarios: results });
   writeFileSync(outPath, `${JSON.stringify(report, null, 2)}\n`);
 
   io.stdout.write(values.json ? `${JSON.stringify(report, null, 2)}\n` : `${renderReportTable(report)}\n`);

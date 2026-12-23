@@ -10,6 +10,7 @@ Package `@soroban-meter/rpc` in `packages/rpc`. The only package that uses the n
 | `RpcError` | Error with `status`, `code` and `retryable`. |
 | `NETWORKS` | Network presets (`testnet` has a public RPC URL; `mainnet` does not). |
 | `resolveRpcUrl({ network, rpcUrl })` | An explicit URL wins, otherwise the preset, otherwise an error. |
+| `redactUrl(url)` | Replace credentials, path, query and fragment with `/***`. Returns a URL without any of those unchanged, and `***` for text that is not a URL. |
 
 ## Behaviour
 
@@ -18,6 +19,7 @@ Package `@soroban-meter/rpc` in `packages/rpc`. The only package that uses the n
 - Retried: network errors, timeouts, HTTP 429, HTTP 5xx.
 - Not retried: other HTTP errors, JSON-RPC errors, invalid JSON, missing `result`.
 - `instructionLeeway` is sent as `resourceConfig.instructionLeeway` only when you set it.
+- Error messages leave out the RPC URL's credentials, path and query, including when a server or `fetch` echoes them. Pieces shorter than 6 characters are only removed as part of the whole path or URL.
 - `fetchImpl` lets tests inject a fake `fetch`.
 - `timeoutMs` must be a positive integer, and `retries` and `retryDelayMs` non-negative integers. Anything else (`NaN`, negative numbers, fractions, strings) throws `TypeError` before any request is sent.
 - Network names are matched only against the exported presets; inherited object property names are unknown networks.

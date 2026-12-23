@@ -1,3 +1,5 @@
+import { redactUrl, scrubUrl } from './redact.js';
+
 export class RpcError extends Error {
   /**
    * @param {string} message
@@ -38,15 +40,16 @@ function parseRpcUrl(rpcUrl) {
   try {
     url = new URL(rpcUrl);
   } catch {
-    throw new TypeError(`invalid RPC URL: ${rpcUrl}`);
+    throw new TypeError('invalid RPC URL (not shown because it may contain an API key)');
   }
   if (url.protocol !== 'http:' && url.protocol !== 'https:') {
-    throw new TypeError(`RPC URL must be http(s): ${rpcUrl}`);
+    throw new TypeError(`RPC URL must be http(s): ${redactUrl(rpcUrl)}`);
   }
   return url;
 }
 
 async function attemptOnce({ url, body, timeoutMs, fetchImpl }) {
+  const rpcError = (message, details) => new RpcError(scrubUrl(message, url), details);
   let response;
   try {
     response = await fetchImpl(url, {
@@ -56,32 +59,32 @@ async function attemptOnce({ url, body, timeoutMs, fetchImpl }) {
       signal: AbortSignal.timeout(timeoutMs),
     });
   } catch (cause) {
-    throw new RpcError(`network error: ${cause.message}`, { retryable: true });
+    throw rpcError(`network error: ${cause.message}`, { retryable: true });
   }
   if (response.status === 429 || response.status >= 500) {
-    throw new RpcError(`RPC returned HTTP ${response.status}`, { status: response.status, retryable: true });
+    throw rpcError(`RPC returned HTTP ${response.status}`, { status: response.status, retryable: true });
   }
   if (!response.ok) {
-    throw new RpcError(`RPC returned HTTP ${response.status}`, { status: response.status });
+    throw rpcError(`RPC returned HTTP ${response.status}`, { status: response.status });
   }
   let raw;
   try {
     raw = await response.text();
   } catch (cause) {
-    throw new RpcError(`failed to read RPC response body: ${cause.message}`, { status: response.status });
+    throw rpcError(`failed to read RPC response body: ${cause.message}`, { status: response.status });
   }
   let payload;
   try {
     payload = JSON.parse(raw);
   } catch {
-    throw new RpcError(`RPC returned invalid JSON: ${raw.slice(0, 200)}`, { status: response.status });
+    throw rpcError(`RPC returned invalid JSON: ${scrubUrl(raw, url).slice(0, 200)}`, { status: response.status });
   }
   if (payload.error) {
-    throw new RpcError(`RPC error ${payload.error.code}: ${payload.error.message}`, {
+    throw rpcError(`RPC error ${payload.error.code}: ${payload.error.message}`, {
       code: payload.error.code ?? null,
     });
   }
-  if (!payload.result) throw new RpcError('RPC response had no result');
+  if (!payload.result) throw rpcError('RPC response had no result');
   return payload.result;
 }
 
