@@ -39,6 +39,10 @@ function renderDiffText(diff) {
   for (const f of diff.failed) lines.push(`FAILED  ${f.name}: ${f.error}`);
   if (diff.added.length > 0) lines.push(`added: ${diff.added.join(', ')}`);
   if (diff.removed.length > 0) lines.push(`removed: ${diff.removed.join(', ')}`);
+  if (diff.nothingCompared) {
+    lines.push('NOTHING COMPARED: the reports have no scenario in common. Check the baseline and the scenario names.');
+    return `${lines.join('\n')}\n`;
+  }
   lines.push(
     diff.passed
       ? `OK: no regressions above ${threshold}`
