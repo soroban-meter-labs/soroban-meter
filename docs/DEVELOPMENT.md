@@ -102,7 +102,14 @@ There are no runtime dependencies, and that is deliberate. Ask in an issue befor
 There has been no release yet. The maintainer makes releases. The intended steps are:
 
 1. Move the `[Unreleased]` entries in `CHANGELOG.md` under the new version and date.
-2. Set the same version in every `package.json`.
+2. Set the same version in every `package.json`, including the `@soroban-meter/*` versions in the dependencies of `packages/cli/package.json`, then run `npm install` to update the lockfile.
 3. Run all checks, merge, and tag the commit `vX.Y.Z`.
 
-Publishing to npm is not set up yet.
+4. Publish to npm. Nothing is published yet, and this needs an npm organization named `soroban-meter`. The cli package depends on the other three, so it goes last:
+
+   ```bash
+   npm publish -w packages/core -w packages/rpc -w packages/report
+   npm publish -w packages/cli
+   ```
+
+To check the packages without publishing, run `npm pack` with the same `-w` options and install the resulting files in an empty folder.

@@ -13,5 +13,15 @@
   ],
   "engines": {
     "node": ">=22"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/soroban-meter-labs/soroban-meter.git",
+    "directory": "packages/rpc"
+  },
+  "homepage": "https://github.com/soroban-meter-labs/soroban-meter#readme",
+  "bugs": "https://github.com/soroban-meter-labs/soroban-meter/issues",
+  "publishConfig": {
+    "access": "public"
   }
 }
