@@ -1,10 +1,10 @@
 # Roadmap
 
-soroban-meter is early ([v0.1.0](https://github.com/soroban-meter-labs/soroban-meter/releases/tag/v0.1.0) is the first release) and has one maintainer, [@frankrichard99](https://github.com/frankrichard99). This page says what is planned, what is experimental, and what is out of scope. There are no dates, because they would be guesses.
+soroban-meter is early ([v0.1.0](https://github.com/soroban-meter-labs/soroban-meter/releases/tag/v0.1.0) is the first release) and has one maintainer, [@frankrichard99](https://github.com/frankrichard99). This page says what is planned, what is experimental, and what is out of scope. Each step has a target date. If a date has to move, this page and the milestone are updated.
 
 Every planned item links to an issue. Items marked *idea* have no issue yet. The lists show the main items; each [milestone](https://github.com/soroban-meter-labs/soroban-meter/milestones) has all of them.
 
-## v0.1.0: first release (done)
+## v0.1.0: first release (23 December 2026, done)
 
 - Measure calls, compare reports and fail CI on a regression
 - Search for the largest input that fits, as an experiment
@@ -12,6 +12,8 @@ Every planned item links to an issue. Items marked *idea* have no issue yet. The
 - Fail when a comparison compared nothing ([#93](https://github.com/soroban-meter-labs/soroban-meter/issues/93))
 
 ## v0.1.x: numbers you can trust
+
+**Target: 31 January 2027**
 
 Small fixes, released as they are ready. Measuring and comparing should be correct and safe before much is added.
 
@@ -23,6 +25,8 @@ Small fixes, released as they are ready. Measuring and comparing should be corre
 
 ## v0.2: easier to set up
 
+**Target: 31 March 2027**
+
 - Create a starter scenarios file with `meter init` ([#38](https://github.com/soroban-meter-labs/soroban-meter/issues/38))
 - Build scenario transactions with stellar-cli ([#40](https://github.com/soroban-meter-labs/soroban-meter/issues/40))
 - Custom HTTP headers for RPC providers ([#21](https://github.com/soroban-meter-labs/soroban-meter/issues/21))
@@ -30,6 +34,8 @@ Small fixes, released as they are ready. Measuring and comparing should be corre
 - A threshold for each metric in `meter diff` ([#106](https://github.com/soroban-meter-labs/soroban-meter/issues/106))
 
 ## v0.3: clearer results
+
+**Target: 30 June 2027**
 
 - Regressions first in the Markdown diff ([#29](https://github.com/soroban-meter-labs/soroban-meter/issues/29))
 - The diff as a pull request comment ([#44](https://github.com/soroban-meter-labs/soroban-meter/issues/44)) and as an HTML page ([#30](https://github.com/soroban-meter-labs/soroban-meter/issues/30))
