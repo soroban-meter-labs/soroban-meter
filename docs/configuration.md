@@ -32,6 +32,8 @@ stellar contract invoke --id <CONTRACT_ID> --source <IDENTITY> --network testnet
 
 ## Commands
 
+`meter` below stands for `node <path to your clone>/packages/cli/bin/meter.js`; see [install](install.md).
+
 | Command | Options |
 | --- | --- |
 | `meter run <scenarios.json>` | `--out report.json` (default `meter-report.json`), `--network`, `--rpc-url`, `--leeway N`, `--json` |

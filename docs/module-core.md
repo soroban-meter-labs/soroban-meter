@@ -6,7 +6,7 @@ Package `@soroban-meter/core` in `packages/core`. Pure functions, no dependencie
 
 | Export | Purpose |
 | --- | --- |
-| `parseSimulation(result)` | Turn the JSON-RPC `result` of `simulateTransaction` into a `Measurement`: `{ ok, error, cpuInsns, memBytes, readBytes, writeBytes, minResourceFee, latestLedger }`. The JSDoc typedef in `src/parse.js` gives each field's type and when it is `null`. |
+| `parseSimulation(result)` | Turn the JSON-RPC `result` of `simulateTransaction` into a `Measurement`: `{ ok, error, cpuInsns, memBytes, readBytes, writeBytes, readOnlyEntries, readWriteEntries, minResourceFee, latestLedger }`. The JSDoc typedef in `src/parse.js` gives each field's type and when it is `null`. |
 | `decodeResourceTail(b64)` | Read instructions, read bytes, write bytes and resource fee from base64 `SorobanTransactionData`. |
 | `decodeFootprintCounts(b64)` | Count the read-only and read-write ledger entries in the footprint of base64 `SorobanTransactionData`. Throws on malformed XDR. |
 | `base64ToBytes(b64)` | Base64 to `Uint8Array`, rejecting empty input. |

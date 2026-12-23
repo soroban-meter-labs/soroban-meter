@@ -11,6 +11,7 @@ All notable changes are recorded here. Format: [Keep a Changelog](https://keepac
 - `cli`: `meter run`, `meter show`, `meter diff`.
 - `action`: composite GitHub Action.
 - Documentation, CI, contributor tooling and 40 scoped issues.
+- Docs: tested instructions for running `meter` from a clone. The `npx meter` instructions are gone, because that npm name belongs to an unrelated package.
 - `core`: `readOnlyEntries` and `readWriteEntries`, the number of ledger entries a call reads and writes, decoded from the footprint by `decodeFootprintCounts`. Both are in `METRICS`, so `meter diff --metrics` can gate on them (#14).
 - `rpc`: retry delays get 50% to 150% random jitter, so parallel runs hitting a rate limit spread their retries out. `simulateTransaction` takes a `random` option to make the jitter deterministic in tests (#18).
 

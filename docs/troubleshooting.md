@@ -4,7 +4,7 @@
 
 `simulateTransaction` returns the resources the RPC recommends reserving for a transaction. soroban-meter reads CPU instructions and read/write bytes from the base64 `transactionData` in that response, and `minResourceFee` from the response. These are **recommended reservations from a simulation**, not a precise trace of what the call burns, and the RPC may add a safety margin. Compare like with like: same network, same RPC provider, same `instructionLeeway`, and similar ledger state. A change of a few percent between two runs can be noise, which is why `meter diff` has a threshold.
 
-`memBytes` comes from the response's `cost` field. The RPC docs only show `cost` in example output, not in the response schema, so it may be missing; it then shows as `-` and is never counted as a regression.
+`memBytes` comes from the response's `cost` field. The RPC docs only show `cost` in example output, not in the response schema, so it may be missing; it then shows as `-` and is never counted as a regression. It was missing from the testnet run recorded in `testnet-report.json`.
 
 How the tail of `transactionData` is read: see [module-core](module-core.md#how-resources-are-decoded).
 

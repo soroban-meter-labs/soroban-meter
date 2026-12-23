@@ -1,6 +1,6 @@
 # soroban-meter
 
-**Measure what each Soroban contract call costs (CPU, memory, ledger I/O, fees) and fail CI when a change makes it more expensive.** It complements the official [stellar-cli](https://developers.stellar.org/docs/tools/cli/stellar-cli) and Stellar RPC: they build and simulate, soroban-meter records the numbers and compares them over time. It does not replace either.
+**Measure what each Soroban contract call costs (CPU instructions, ledger I/O, fees) and fail CI when a change makes it more expensive.** It complements the official [stellar-cli](https://developers.stellar.org/docs/tools/cli/stellar-cli) and Stellar RPC: they build and simulate, soroban-meter records the numbers and compares them over time. It does not replace either.
 
 [![CI](https://github.com/soroban-meter-labs/soroban-meter/actions/workflows/ci.yml/badge.svg)](https://github.com/soroban-meter-labs/soroban-meter/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
@@ -37,17 +37,19 @@ Or open the repo in a Codespace / dev container: it runs `npm install && npm tes
    ```json
    { "network": "testnet", "scenarios": [{ "name": "token.transfer", "transaction": "AAAAAgAAAA..." }] }
    ```
-3. Measure, then compare after your change:
+3. Measure, then compare after your change. Run these from your contract's folder, with `../soroban-meter` replaced by the path to your clone:
 
    ```bash
-   npx meter run meter.scenarios.json --out base.json      # on main
-   npx meter run meter.scenarios.json --out head.json      # on your branch
-   npx meter diff base.json head.json --max-increase 5%    # exit 1 on regression
+   node ../soroban-meter/packages/cli/bin/meter.js run meter.scenarios.json --out base.json      # on main
+   node ../soroban-meter/packages/cli/bin/meter.js run meter.scenarios.json --out head.json      # on your branch
+   node ../soroban-meter/packages/cli/bin/meter.js diff base.json head.json --max-increase 5%    # exit 1 on regression
    ```
+
+> **Do not run `npx meter`.** soroban-meter is not published to npm yet, and the npm package named `meter` is an unrelated project.
 
 ### Live testnet smoke test
 
-This repository was tested against the Stellar Testnet RPC (`https://soroban-testnet.stellar.org`) using the native XLM SAC (`CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC`). The `balance` function was invoked and the resulting resource report is generated from `testnet-smoke.scenarios.json` and saved as `testnet-report.json` (CPU 141,406 instructions, 144 read bytes, 0 write bytes, min fee 7,166 stroops). Note: for read-only calls the RPC may omit `memBytes`, so it is `null` in this report.
+`meter run` was tested against the Stellar Testnet RPC (`https://soroban-testnet.stellar.org`) using the native XLM SAC (`CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC`). The read-only `balance` call in `testnet-smoke.scenarios.json` was simulated, not submitted, and the report is saved as `testnet-report.json` (CPU 141,406 instructions, 144 read bytes, 0 write bytes, min fee 7,166 stroops). The RPC did not return a memory figure, so `memBytes` is `null` in this report; see [what the numbers mean](docs/troubleshooting.md#what-the-numbers-mean). State-changing calls have not been tested against a live network yet.
 
 ## Architecture
 
@@ -95,7 +97,7 @@ CLI exit codes: `0` success, `1` failed scenario or regression, `2` usage or inp
 
 ## Contributing
 
-There are 40 scoped issues, labelled by module and effort, with good first issues for newcomers. Start with [CONTRIBUTING.md](CONTRIBUTING.md) and [ISSUES.md](ISSUES.md). Comment on an issue to claim it and wait to be assigned.
+[Open issues](https://github.com/soroban-meter-labs/soroban-meter/issues) are labelled by module and effort, with good first issues for newcomers. Start with [CONTRIBUTING.md](CONTRIBUTING.md). Comment on an issue to claim it and wait to be assigned.
 
 ## License
 
