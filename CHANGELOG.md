@@ -15,6 +15,7 @@ All notable changes are recorded here. Format: [Keep a Changelog](https://keepac
 - `rpc`: retry delays get 50% to 150% random jitter, so parallel runs hitting a rate limit spread their retries out. `simulateTransaction` takes a `random` option to make the jitter deterministic in tests (#18).
 
 ### Fixed
+- `core`: `diffReports` (and `meter diff`) no longer passes when a scenario that is missing from the baseline failed in head.
 - `rpc`: reject inherited object property names as unknown network presets.
 - `core`: `parseSimulation` documents its return value with a `Measurement` JSDoc typedef, so editors autocomplete its fields (#5).
 - `cli`: `meter run` fails with exit code 2 before any RPC call when the `--out` directory does not exist (#54).

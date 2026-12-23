@@ -55,6 +55,16 @@ test('a scenario that failed in head fails the diff', () => {
   assert.deepEqual(diff.failed, [{ name: 'a', error: 'boom' }]);
 });
 
+test('a new scenario that failed in head fails the diff and is still listed as added', () => {
+  const diff = diffReports(
+    report(scenario('a')),
+    report(scenario('a'), scenario('new', { ok: false, error: 'boom', cpuInsns: null })),
+  );
+  assert.equal(diff.passed, false);
+  assert.deepEqual(diff.added, ['new']);
+  assert.deepEqual(diff.failed, [{ name: 'new', error: 'boom' }]);
+});
+
 test('missing values are n/a and never regress', () => {
   const diff = diffReports(
     report(scenario('a', { memBytes: null })),

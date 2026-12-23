@@ -26,7 +26,7 @@ The tests check the counts against simulations captured from testnet (`test/fixt
 
 ## Diff statuses
 
-`regression` (increase above both thresholds), `increased` (up but within the percentage threshold or at most `minDelta`), `unchanged`, `improved`, `n/a` (a value is missing on either side). `maxIncreasePct` values and `minDelta` must be finite, non-negative numbers. A scenario that fails in head fails the whole diff.
+`regression` (increase above both thresholds), `increased` (up but within the percentage threshold or at most `minDelta`), `unchanged`, `improved`, `n/a` (a value is missing on either side). `maxIncreasePct` values and `minDelta` must be finite, non-negative numbers. A scenario that fails in head fails the whole diff, whether or not it is in the baseline. A new scenario that fails is listed in both `added` and `failed`.
 
 ## Tests
 
