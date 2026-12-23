@@ -10,7 +10,7 @@ Simulating is free on the public testnet RPC. An RPC provider for mainnet may ch
 It should, if you pass your provider's URL with `--rpc-url`, but it has not been tested there. All checks so far used testnet.
 
 **How do I install it?**
-From a clone; see [install](install.md). It is not on npm yet. Do not run `npx meter`, which is an unrelated package.
+From a clone of the released version; see [install](install.md). It is not on npm yet. Do not run `npx meter`, which is an unrelated package.
 
 **Do I need to know JavaScript or Rust?**
 Not to use it. You need Node 22 to run it and a deployed contract to measure. The contract can be written in any language that compiles for Soroban, because only the deployed contract is called.

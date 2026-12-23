@@ -6,4 +6,4 @@ Please do **not** open a public issue for security problems. Email franklinricha
 
 ## Supported versions
 
-Only the latest release on `main` receives security fixes.
+Security fixes go into `main` and the next release. Older releases are not updated.

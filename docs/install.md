@@ -5,13 +5,15 @@ soroban-meter needs **Node 22 or newer** and has no runtime dependencies.
 ## From source
 
 ```bash
-git clone https://github.com/soroban-meter-labs/soroban-meter
+git clone --branch v0.1.0 https://github.com/soroban-meter-labs/soroban-meter
 cd soroban-meter
 npm install
 node packages/cli/bin/meter.js --version
 ```
 
 `npm install` links the workspace packages together; it downloads nothing else.
+
+`--branch v0.1.0` gives you the released version, and git then says you are in a "detached HEAD" state, which is fine for using the tool. Leave the option out to get the newest changes, or to [contribute](../CONTRIBUTING.md). Releases are listed in the [changelog](../CHANGELOG.md).
 
 To use it from another folder, such as your contract's, give the path to the clone:
 

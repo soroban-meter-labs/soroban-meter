@@ -17,11 +17,13 @@ The measured report is written to `meter-report.json` in the workspace.
 
 ```yaml
 - uses: actions/checkout@v4
-- uses: soroban-meter-labs/soroban-meter/packages/action@main
+- uses: soroban-meter-labs/soroban-meter/packages/action@v0.1.0
   with:
     scenarios: meter.scenarios.json
     baseline: meter.baseline.json
 ```
+
+Use a released version as shown, so that a later change cannot break your workflow. `@main` gives you the newest code.
 
 ## Tests
 

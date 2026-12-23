@@ -4,6 +4,10 @@ All notable changes are recorded here. Format: [Keep a Changelog](https://keepac
 
 ## [Unreleased]
 
+## [0.1.0] - 2026-12-23
+
+The first release. It is an early version: it was tested on testnet, not on mainnet.
+
 ### Added
 - `core`: `parseSimulation`, `decodeResourceTail`, report creation and validation, `diffReports`.
 - `core`: `eventBytes` metric, the size of contract events plus the return value, which the network limits per transaction.
@@ -36,3 +40,6 @@ All notable changes are recorded here. Format: [Keep a Changelog](https://keepac
 - `cli`: `meter run` fails with exit code 2 before any RPC call when the `--out` directory does not exist (#54).
 - `rpc`: `simulateTransaction` throws `TypeError` before sending when `timeoutMs` is not a positive integer or `retries` or `retryDelayMs` is not a non-negative integer. `retries: NaN` used to retry forever (#17).
 - `cli`, `rpc`: API keys and credentials in the RPC URL are no longer written to reports or repeated in error messages. Adds `redactUrl` (#55).
+
+[Unreleased]: https://github.com/soroban-meter-labs/soroban-meter/compare/v0.1.0...main
+[0.1.0]: https://github.com/soroban-meter-labs/soroban-meter/releases/tag/v0.1.0

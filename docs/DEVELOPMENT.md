@@ -99,13 +99,14 @@ There are no runtime dependencies, and that is deliberate. Ask in an issue befor
 
 ## Releases
 
-There has been no release yet. The maintainer makes releases. The intended steps are:
+The maintainer makes releases. Version numbers follow [Semantic Versioning](https://semver.org/). Before 1.0, a new minor version (0.2.0) may change behaviour, and a patch version (0.1.1) only fixes things. All packages share one version.
 
-1. Move the `[Unreleased]` entries in `CHANGELOG.md` under the new version and date.
+1. Move the `[Unreleased]` entries in `CHANGELOG.md` under the new version and date, and update the links at the end of the file.
 2. Set the same version in every `package.json`, including the `@soroban-meter/*` versions in the dependencies of `packages/cli/package.json`, then run `npm install` to update the lockfile.
-3. Run all checks, merge, and tag the commit `vX.Y.Z`.
-
-4. Publish to npm. Nothing is published yet, and this needs an npm organization named `soroban-meter`. The cli package depends on the other three, so it goes last:
+3. Update the version in the README, `docs/install.md`, `docs/module-action.md` and the roadmap.
+4. Run all checks and merge.
+5. Create the release on GitHub with the tag `vX.Y.Z` on that commit. Never move or reuse a tag.
+6. Optional, not done yet: publish to npm. This needs an npm organization named `soroban-meter`. The cli package depends on the other three, so it goes last:
 
    ```bash
    npm publish -w packages/core -w packages/rpc -w packages/report

@@ -1,18 +1,24 @@
 # Roadmap
 
-soroban-meter is early (v0.1, no release yet) and has one maintainer, [@frankrichard99](https://github.com/frankrichard99). This page says what is planned, what is experimental, and what is out of scope. There are no dates, because they would be guesses.
+soroban-meter is early ([v0.1.0](https://github.com/soroban-meter-labs/soroban-meter/releases/tag/v0.1.0) is the first release) and has one maintainer, [@frankrichard99](https://github.com/frankrichard99). This page says what is planned, what is experimental, and what is out of scope. There are no dates, because they would be guesses.
 
 Every planned item links to an issue. Items marked *idea* have no issue yet. The lists show the main items; each [milestone](https://github.com/soroban-meter-labs/soroban-meter/milestones) has all of them.
 
-## v0.1: numbers you can trust
+## v0.1.0: first release (done)
 
-The first release. Measuring and comparing should be correct and safe before anything is added.
+- Measure calls, compare reports and fail CI on a regression
+- Search for the largest input that fits, as an experiment
+- Keep API keys out of reports and errors ([#55](https://github.com/soroban-meter-labs/soroban-meter/issues/55))
+- Fail when a comparison compared nothing ([#93](https://github.com/soroban-meter-labs/soroban-meter/issues/93))
 
-- Keep API keys out of reports and errors ([#55](https://github.com/soroban-meter-labs/soroban-meter/issues/55), done)
+## v0.1.x: numbers you can trust
+
+Small fixes, released as they are ready. Measuring and comparing should be correct and safe before much is added.
+
 - Report scenarios that already failed in the baseline ([#11](https://github.com/soroban-meter-labs/soroban-meter/issues/11))
 - Validate metric types when loading a report ([#10](https://github.com/soroban-meter-labs/soroban-meter/issues/10))
 - Notice when two reports come from different networks ([#56](https://github.com/soroban-meter-labs/soroban-meter/issues/56))
-- Fail when a comparison compared nothing ([#93](https://github.com/soroban-meter-labs/soroban-meter/issues/93))
+- Clearer errors for input files and network problems ([#91](https://github.com/soroban-meter-labs/soroban-meter/issues/91), [#92](https://github.com/soroban-meter-labs/soroban-meter/issues/92), [#98](https://github.com/soroban-meter-labs/soroban-meter/issues/98))
 - Publish the CLI to npm (*idea*)
 
 ## v0.2: easier to set up
