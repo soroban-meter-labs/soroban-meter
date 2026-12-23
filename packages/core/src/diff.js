@@ -46,14 +46,9 @@ export function diffReports(base, head, {
 
   for (const [name, headScenario] of headByName) {
     const baseScenario = baseByName.get(name);
-    if (!baseScenario) {
-      added.push(name);
-      continue;
-    }
-    if (!headScenario.ok) {
-      failed.push({ name, error: headScenario.error });
-      continue;
-    }
+    if (!baseScenario) added.push(name);
+    if (!headScenario.ok) failed.push({ name, error: headScenario.error });
+    if (!baseScenario || !headScenario.ok) continue;
     for (const metric of metrics) {
       rows.push(compareMetric(
         name,
