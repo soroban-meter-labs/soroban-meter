@@ -4,6 +4,9 @@ All notable changes are recorded here. Format: [Keep a Changelog](https://keepac
 
 ## [Unreleased]
 
+### Fixed
+- `rpc`: throw `RpcError` when a JSON response parses to `null` or another non-object value (#98).
+
 ## [0.1.0] - 2026-12-23
 
 The first release. It is an early version: it was tested on testnet, not on mainnet.
