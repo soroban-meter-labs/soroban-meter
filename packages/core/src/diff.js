@@ -61,6 +61,8 @@ export function diffReports(base, head, {
     }
   }
 
+  // An empty baseline is a first run, so there is nothing it could have been compared with.
+  const nothingCompared = baseByName.size > 0 && removed.length === baseByName.size;
   const regressions = rows.filter((row) => row.status === 'regression');
   return {
     rows,
@@ -68,7 +70,8 @@ export function diffReports(base, head, {
     removed,
     failed,
     regressions,
-    passed: regressions.length === 0 && failed.length === 0,
+    nothingCompared,
+    passed: regressions.length === 0 && failed.length === 0 && !nothingCompared,
     maxIncreasePct,
     minDelta,
     metrics,

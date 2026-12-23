@@ -20,6 +20,22 @@ test('flags a regression above the threshold', () => {
   assert.ok(Math.abs(diff.rows[0].pct - 10) < 1e-9);
 });
 
+test('does not pass when no scenario could be compared', () => {
+  const diff = diffReports(report(scenario('a')), report(scenario('renamed')));
+  assert.equal(diff.nothingCompared, true);
+  assert.equal(diff.passed, false);
+  assert.equal(diffReports(report(scenario('a')), report()).nothingCompared, true);
+});
+
+test('an empty baseline or one shared scenario still passes', () => {
+  const first = diffReports(report(), report(scenario('a')));
+  assert.equal(first.nothingCompared, false);
+  assert.equal(first.passed, true);
+  const shared = diffReports(report(scenario('a'), scenario('b')), report(scenario('a'), scenario('c')));
+  assert.equal(shared.nothingCompared, false);
+  assert.equal(shared.passed, true);
+});
+
 test('an increase within the threshold is allowed', () => {
   const diff = diffReports(
     report(scenario('a', { cpuInsns: 1000 })),
@@ -40,7 +56,7 @@ test('reports improvements and unchanged values', () => {
 });
 
 test('tracks added and removed scenarios without failing', () => {
-  const diff = diffReports(report(scenario('old')), report(scenario('new')));
+  const diff = diffReports(report(scenario('same'), scenario('old')), report(scenario('same'), scenario('new')));
   assert.deepEqual(diff.added, ['new']);
   assert.deepEqual(diff.removed, ['old']);
   assert.equal(diff.passed, true);

@@ -22,12 +22,14 @@ export function renderReportMarkdown(report) {
 
 /** @param {ReturnType<import('@soroban-meter/core').diffReports>} diff */
 export function renderDiffMarkdown(diff) {
+  const outcome = diff.passed ? 'no regressions' : 'regressions found';
   const lines = [
-    `## soroban-meter: ${diff.passed ? 'no regressions' : 'regressions found'}`,
+    `## soroban-meter: ${diff.nothingCompared ? 'nothing compared' : outcome}`,
     '',
     `Threshold: ${typeof diff.maxIncreasePct === 'number' ? `+${diff.maxIncreasePct}%` : 'per metric'} on ${diff.metrics.join(', ')}`,
     '',
   ];
+  if (diff.nothingCompared) lines.push('The reports have no scenario in common. Check the baseline and the scenario names.', '');
   if (diff.rows.length > 0) {
     lines.push('| Scenario | Metric | Base | Head | Change | Max increase | Status |', '| --- | --- | ---: | ---: | ---: | ---: | --- |');
     for (const row of diff.rows) {

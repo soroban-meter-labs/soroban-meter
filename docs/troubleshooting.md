@@ -16,6 +16,7 @@ How the tail of `transactionData` is read: see [module-core](module-core.md#how-
 | `"scenarios" must be a non-empty array` | The scenarios file has no scenarios. |
 | `network "mainnet" has no public RPC preset` | Pass `--rpc-url` or set `rpcUrl`. |
 | `RPC returned HTTP 429` | Rate limited. The client retries; use a provider with a higher limit. |
+| `NOTHING COMPARED` | No scenario of the baseline is in the new report. Check that it is the right baseline and that the scenarios were not renamed. |
 | `network error: ...` | RPC unreachable or timed out (15 s default). Check the URL and your connection. |
 | `failed: HostError ...` in the table | The simulation itself failed: wrong arguments, missing auth, or contract error. Fix the transaction and rebuild it. |
 | `simulation result contained no resource data` | The RPC replied without `transactionData` or `cost`. Check the provider and the RPC version. |
