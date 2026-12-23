@@ -1,8 +1,8 @@
 # Roadmap
 
-soroban-meter is early (v0.1, no release yet) and has one maintainer, [@frankrichard99](https://github.com/frankrichard99). This page says what is planned, what is only being explored, and what is out of scope. There are no dates, because they would be guesses.
+soroban-meter is early (v0.1, no release yet) and has one maintainer, [@frankrichard99](https://github.com/frankrichard99). This page says what is planned, what is experimental, and what is out of scope. There are no dates, because they would be guesses.
 
-Every planned item links to an issue. Items marked *idea* have no issue yet.
+Every planned item links to an issue. Items marked *idea* have no issue yet. The lists show the main items; each [milestone](https://github.com/soroban-meter-labs/soroban-meter/milestones) has all of them.
 
 ## v0.1: numbers you can trust
 
@@ -21,14 +21,19 @@ The first release. Measuring and comparing should be correct and safe before any
 - Custom HTTP headers for RPC providers ([#21](https://github.com/soroban-meter-labs/soroban-meter/issues/21))
 - JSON output for `meter diff` ([#37](https://github.com/soroban-meter-labs/soroban-meter/issues/37))
 
+## v0.3: clearer results
+
+- Regressions first in the Markdown diff ([#29](https://github.com/soroban-meter-labs/soroban-meter/issues/29))
+- The diff as a pull request comment ([#44](https://github.com/soroban-meter-labs/soroban-meter/issues/44)) and as an HTML page ([#30](https://github.com/soroban-meter-labs/soroban-meter/issues/30))
+- Outputs and the report artifact from the GitHub Action ([#61](https://github.com/soroban-meter-labs/soroban-meter/issues/61), [#42](https://github.com/soroban-meter-labs/soroban-meter/issues/42))
+- Ledger entries and event size in report tables ([#82](https://github.com/soroban-meter-labs/soroban-meter/issues/82))
+- Transaction size in `meter capacity` ([#83](https://github.com/soroban-meter-labs/soroban-meter/issues/83)), and running it from the Action ([#84](https://github.com/soroban-meter-labs/soroban-meter/issues/84))
+
 ## Capacity testing (experimental)
 
 Tools that compare costs measure a call at the input sizes you give them. The question here is different: how large can the input get before the call no longer fits in a transaction? `meter capacity` searches for that size. See [capacity testing](docs/capacity.md) for how it works, what was tested and what it does not check, and the [payout example](examples/payout/README.md) to try it.
 
-It gave the same boundary as real testnet submissions for two test contracts. What is not known yet is whether developers want it, and how well it does on larger contracts. Next steps, all *ideas*:
-
-- Check transaction size, memory and disk read entries too
-- Run it from the GitHub Action
+It gave the same boundary as real testnet submissions for two test contracts. What is not known yet is whether developers want it, and how well it does on larger contracts. The next steps are in v0.3. Checking memory and disk read entries is an *idea*.
 
 ## Not planned
 
