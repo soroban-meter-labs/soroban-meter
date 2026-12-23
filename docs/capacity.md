@@ -61,7 +61,7 @@ A table of every checked limit follows, then the `atLeast` result. Progress goes
 
 ### Inputs that are lists
 
-`{size}` is a number. If your function takes a list, point `build` at a small script that makes a list of that length and prints the transaction, for example `["node", "build-payout.js", "{size}"]`.
+`{size}` is a number. If your function takes a list, point `build` at a small script that makes a list of that length and prints the transaction, for example `["node", "build-transaction.mjs", "{size}"]`. The [payout example](../examples/payout/README.md) has such a script and the Rust contract it calls.
 
 The build command is started directly and not through a shell, so pipes, `&&` and variables do not work in it. On Windows, `.cmd` and `.bat` files cannot be started this way; use `node` with a script. **The command runs on your machine, so only use capacity files you trust.**
 
