@@ -3,6 +3,7 @@ import { UsageError } from './errors.js';
 import { runCommand } from './commands/run.js';
 import { showCommand } from './commands/show.js';
 import { diffCommand } from './commands/diff.js';
+import { capacityCommand } from './commands/capacity.js';
 
 export const HELP = `meter — measure Soroban contract resource usage and fail CI on regressions
 
@@ -10,12 +11,13 @@ Usage:
   meter run <scenarios.json> [--out report.json] [--network testnet] [--rpc-url URL] [--leeway N] [--json]
   meter show <report.json> [--markdown]
   meter diff <base.json> <head.json> [--max-increase 5%] [--metrics cpuInsns,minResourceFee] [--markdown]
+  meter capacity <capacity.json> [--network testnet] [--rpc-url URL] [--json]
   meter --help | --version
 
-Exit codes: 0 success, 1 failed scenario or regression, 2 usage or input error, 3 unexpected error.
+Exit codes: 0 success, 1 failed scenario, regression or too little capacity, 2 usage or input error, 3 unexpected error.
 `;
 
-const COMMANDS = { run: runCommand, show: showCommand, diff: diffCommand };
+const COMMANDS = { run: runCommand, show: showCommand, diff: diffCommand, capacity: capacityCommand };
 
 function readVersion() {
   const url = new URL('../package.json', import.meta.url);

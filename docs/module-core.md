@@ -15,6 +15,8 @@ Package `@soroban-meter/core` in `packages/core`. Pure functions, no dependencie
 | `validateReport(report)` | Throw if a report is malformed or has duplicate scenario names. |
 | `diffReports(base, head, { maxIncreasePct, minDelta, metrics })` | Compare two reports. `maxIncreasePct` may be a number or per-metric object with an optional `default`; each row includes its effective `maxIncreasePct`. `minDelta` defaults to `0`. Returns `rows`, `added`, `removed`, `failed`, `regressions` and `passed`. |
 | `parseThreshold(input)` | `"5%"` or `5` to the number 5. |
+| `checkLimits(measurement, limits)` | Compare a `Measurement` with network limits. Returns `rows`, `exceeded` and `unchecked` (limits the measurement has no value for). |
+| `findCapacity({ from, to, probe })` | Binary search for the largest size for which `probe(size)` resolves to `{ fits: true }`. |
 | `METRICS` | `cpuInsns`, `memBytes`, `readBytes`, `writeBytes`, `readOnlyEntries`, `readWriteEntries`, `eventBytes`, `minResourceFee`. |
 
 ## How resources are decoded

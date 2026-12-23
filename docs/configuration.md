@@ -39,6 +39,7 @@ stellar contract invoke --id <CONTRACT_ID> --source <IDENTITY> --network testnet
 | `meter run <scenarios.json>` | `--out report.json` (default `meter-report.json`), `--network`, `--rpc-url`, `--leeway N`, `--json` |
 | `meter show <report.json>` | `--markdown` |
 | `meter diff <base.json> <head.json>` | `--max-increase 5%` (default), `--metrics cpuInsns,minResourceFee` (default), `--markdown` |
+| `meter capacity <capacity.json>` | `--network`, `--rpc-url`, `--json`. The file is described in [capacity testing](capacity.md). |
 
 Valid metrics: `cpuInsns`, `memBytes`, `readBytes`, `writeBytes`, `readOnlyEntries`, `readWriteEntries`, `eventBytes`, `minResourceFee`.
 
@@ -47,8 +48,8 @@ Valid metrics: `cpuInsns`, `memBytes`, `readBytes`, `writeBytes`, `readOnlyEntri
 | Code | Meaning |
 | --- | --- |
 | 0 | Success, no regressions |
-| 1 | A scenario failed or a metric increased by more than the threshold |
-| 2 | Usage or input error (bad flag, missing file, invalid scenarios file) |
+| 1 | A scenario failed, a metric increased by more than the threshold, or `meter capacity` found less than required |
+| 2 | Usage or input error (bad flag, missing file, invalid scenarios or capacity file, failing build command) |
 | 3 | Unexpected error |
 
 ## Report format

@@ -15,6 +15,7 @@ Checked on 2026-12-23 by reading each project's README and issues. The other too
 | To track changes in network prices | [soroban-cost-estimator](https://github.com/Stellar-Cost-Labs/soroban-cost-estimator) |
 | Contract file size and ledger snapshot checks | [soroban-gas-lens](https://github.com/stellar-dove-labs/soroban-gas-lens) |
 | The cost of one call, now | [stellar-cli](https://developers.stellar.org/docs/tools/cli/stellar-cli), with `stellar contract invoke --cost` |
+| To find the largest input that still fits in a transaction | soroban-meter, with [`meter capacity`](capacity.md) (experimental) |
 | A small Node tool or library that turns simulations into JSON and compares them | soroban-meter |
 
 ## Budget Gate and soroban-meter
@@ -27,7 +28,8 @@ Budget Gate is the closest tool. It uses the same method: simulate calls through
 | Released builds | Yes, for Linux, macOS and Windows | No release yet |
 | Compares with a baseline | Yes | Yes |
 | Thresholds per contract function | Yes | No |
-| Shows the share of network limits used | Yes, read live | No |
+| Shows the share of network limits used | Yes, read live | Only in `meter capacity`, read live |
+| Searches for the largest input that fits | Not described | Yes, experimental |
 | Pull request comment | Yes | No, job summary only ([#44](https://github.com/soroban-meter-labs/soroban-meter/issues/44)) |
 | Cost history and dashboard | Yes | No |
 | Can execute calls, not only simulate | Yes, optional | No |
@@ -37,7 +39,7 @@ Budget Gate is the closest tool. It uses the same method: simulate calls through
 
 **What Budget Gate does better:** nearly everything needed for a pull request check today. If that is what you want, use it.
 
-**Where soroban-meter differs:** it compares the resource fee, it is small enough to read in one sitting, and its parsing, comparison and rendering are separate Node modules you can import.
+**Where soroban-meter differs:** it can search for the largest input that fits, it compares the resource fee, it is small enough to read in one sitting, and its parsing, comparison and rendering are separate Node modules you can import.
 
 ## Rust test tools
 
