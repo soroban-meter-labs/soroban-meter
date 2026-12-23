@@ -15,7 +15,7 @@ scenarios.json ──▶ cli ──▶ rpc ──▶ Soroban RPC
 - **cli** wires them together, owns argument parsing, file I/O and exit codes. `main(argv, io)` takes its streams and `fetch` as arguments, so tests run it in-process with a fake RPC.
 - **action** is a composite GitHub Action that calls the cli.
 
-Design choices:
+Design choices, with the reasons in [design decisions](decisions.md):
 
 - **No runtime dependencies.** The package is small, easy to audit and needs no install step beyond linking workspaces.
 - **Reports are plain JSON** with a `version` field so they can be committed as baselines.

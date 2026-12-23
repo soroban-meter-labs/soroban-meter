@@ -16,6 +16,7 @@ All notable changes are recorded here. Format: [Keep a Changelog](https://keepac
 - `report`: plain-text and Markdown renderers.
 - `cli`: `meter run`, `meter show`, `meter diff`.
 - `action`: composite GitHub Action.
+- Docs: concepts and glossary, FAQ, and design decisions.
 - Docs: a testnet tutorial that measures a state-changing call and catches a regression.
 - Documentation, CI, contributor tooling and 40 scoped issues.
 - Docs: tested instructions for running `meter` from a clone. The `npx meter` instructions are gone, because that npm name belongs to an unrelated package.
