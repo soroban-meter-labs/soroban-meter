@@ -107,7 +107,15 @@ CLI exit codes: `0` success, `1` failed scenario, regression or too little capac
 
 ## Docs
 
-[Install](docs/install.md) · [Configuration](docs/configuration.md) · [Capacity testing](docs/capacity.md) · [Troubleshooting](docs/troubleshooting.md) · [Architecture](docs/architecture.md) · [Comparison with other tools](docs/comparison.md) · [Development](docs/DEVELOPMENT.md) · [ROADMAP](ROADMAP.md) · [CONTRIBUTING](CONTRIBUTING.md) · [ISSUES](ISSUES.md) · [CHANGELOG](CHANGELOG.md)
+| I want to | Read |
+| --- | --- |
+| Get started | [Install](docs/install.md), [testnet tutorial](docs/tutorial-testnet.md) |
+| Understand the numbers | [Concepts and glossary](docs/concepts.md), [FAQ](docs/faq.md) |
+| Find the largest input that fits | [Capacity testing](docs/capacity.md), [payout example](examples/payout/README.md) |
+| Look something up | [Configuration](docs/configuration.md), [Troubleshooting](docs/troubleshooting.md) |
+| Choose between tools | [Comparison with other tools](docs/comparison.md) |
+| Work on soroban-meter | [CONTRIBUTING](CONTRIBUTING.md), [Development](docs/DEVELOPMENT.md), [Architecture](docs/architecture.md), [Design decisions](docs/decisions.md) |
+| See what is planned or changed | [ROADMAP](ROADMAP.md), [ISSUES](ISSUES.md), [CHANGELOG](CHANGELOG.md) |
 
 ## Contributing
 
