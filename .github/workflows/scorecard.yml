@@ -1,0 +1,27 @@
+# OpenSSF Scorecard checks the repository's security practices. The result is kept as a workflow
+# artifact and is not published. Third-party actions are pinned to a commit.
+name: Scorecard
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '30 5 * * 1'
+permissions:
+  contents: read
+jobs:
+  scorecard:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: ossf/scorecard-action@23f22cd43608bae7a1f1fa2603d7314dee9538a5 # v2.6.0
+        with:
+          results_file: scorecard.json
+          results_format: json
+          publish_results: false
+      - uses: actions/upload-artifact@v7
+        with:
+          name: scorecard
+          path: scorecard.json
+          retention-days: 30
