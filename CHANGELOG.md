@@ -18,6 +18,7 @@ All notable changes are recorded here. Format: [Keep a Changelog](https://keepac
 - `cli`: `meter run`, `meter show`, `meter diff`.
 - `action`: composite GitHub Action.
 - CI: a weekly OpenSSF Scorecard run. The result is a workflow artifact and is not published.
+- Docs: rendered architecture diagrams instead of text drawings.
 - Docs: concepts and glossary, FAQ, and design decisions.
 - Docs: a testnet tutorial that measures a state-changing call and catches a regression.
 - Documentation, CI, contributor tooling and 40 scoped issues.
