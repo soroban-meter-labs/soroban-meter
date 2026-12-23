@@ -48,9 +48,8 @@ export async function main(argv, io = {}) {
       context.stdout.write(`${readVersion()}\n`);
       return 0;
     }
-    const handler = COMMANDS[command];
-    if (!handler) throw new UsageError(`unknown command "${command}" (try: meter --help)`);
-    return await handler(rest, context);
+    if (!Object.hasOwn(COMMANDS, command)) throw new UsageError(`unknown command "${command}" (try: meter --help)`);
+    return await COMMANDS[command](rest, context);
   } catch (error) {
     context.stderr.write(`meter: ${error.message}\n`);
     return error instanceof UsageError ? 2 : 3;

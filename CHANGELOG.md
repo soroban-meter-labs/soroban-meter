@@ -29,6 +29,7 @@ All notable changes are recorded here. Format: [Keep a Changelog](https://keepac
 
 ### Fixed
 - `core`, `report`, `cli`: `meter diff` fails when the two reports have no scenario in common. It used to say OK without comparing anything (#93).
+- `cli`: `meter toString` and other names inherited by every object no longer crash; they are unknown commands (#90).
 - `core`: `diffReports` (and `meter diff`) no longer passes when a scenario that is missing from the baseline failed in head.
 - `rpc`: reject inherited object property names as unknown network presets.
 - `core`: `parseSimulation` documents its return value with a `Measurement` JSDoc typedef, so editors autocomplete its fields (#5).
