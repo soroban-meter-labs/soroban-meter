@@ -20,6 +20,7 @@ test('parses CPU, read/write bytes and fee from transactionData, memory from cos
     writeBytes: 300,
     readOnlyEntries: 0,
     readWriteEntries: 0,
+    eventBytes: null,
     minResourceFee: 90353,
     latestLedger: 2552139,
   });

@@ -1,3 +1,4 @@
+import { countEventBytes } from './events.js';
 import { decodeFootprintCounts, decodeResourceTail } from './xdr.js';
 
 function toNumberOrNull(value) {
@@ -13,6 +14,7 @@ const NO_METRICS = {
   writeBytes: null,
   readOnlyEntries: null,
   readWriteEntries: null,
+  eventBytes: null,
   minResourceFee: null,
 };
 
@@ -26,6 +28,7 @@ const NO_METRICS = {
  * @property {number|null} memBytes memory in bytes, from `cost`; `null` when the RPC does not return it.
  * @property {number|null} readBytes bytes read from disk-backed ledger entries; `null` without `transactionData`.
  * @property {number|null} writeBytes bytes written to the ledger; `null` without `transactionData`.
+ * @property {number|null} eventBytes bytes of contract events plus the return value; `null` when the RPC does not return events.
  * @property {number|null} minResourceFee minimum resource fee in stroops; `null` when missing.
  * @property {number|null} latestLedger the ledger the simulation ran against; `null` when missing.
  */
@@ -85,6 +88,7 @@ export function parseSimulation(result) {
     writeBytes: tail ? tail.writeBytes : null,
     readOnlyEntries: footprint ? footprint.readOnlyEntries : null,
     readWriteEntries: footprint ? footprint.readWriteEntries : null,
+    eventBytes: countEventBytes(result),
     minResourceFee: toNumberOrNull(result.minResourceFee),
     latestLedger,
   };

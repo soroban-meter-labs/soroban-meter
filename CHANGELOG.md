@@ -6,6 +6,8 @@ All notable changes are recorded here. Format: [Keep a Changelog](https://keepac
 
 ### Added
 - `core`: `parseSimulation`, `decodeResourceTail`, report creation and validation, `diffReports`.
+- `core`: `eventBytes` metric, the size of contract events plus the return value, which the network limits per transaction.
+- `rpc`: `getNetworkLimits` reads the current per-transaction limits from the network.
 - `rpc`: `simulateTransaction` client with timeouts and retries, `testnet` preset.
 - Docs: roadmap, development guide and a comparison with other Soroban cost tools.
 - Package metadata, READMEs and licenses for publishing to npm. Not published yet.

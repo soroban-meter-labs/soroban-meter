@@ -5,6 +5,7 @@ export const METRICS = [
   'writeBytes',
   'readOnlyEntries',
   'readWriteEntries',
+  'eventBytes',
   'minResourceFee',
 ];
 
