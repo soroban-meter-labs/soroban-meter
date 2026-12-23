@@ -49,9 +49,21 @@ For a full example from an empty folder, follow the [testnet tutorial](docs/tuto
 
 > **Do not run `npx meter`.** soroban-meter is not published to npm yet, and the npm package named `meter` is an unrelated project.
 
+### Find the largest input that fits (experimental)
+
+A simulation can succeed for a call the network then rejects. `meter capacity` searches for the largest input that stays within the network's limits:
+
+```
+payout.pay
+  fits up to 87 (searched 1 to 199, 9 simulations)
+  88 does not fit: eventBytes 16,548 is over the limit of 16,384
+```
+
+Real testnet submissions agreed: 87 recipients went through and 88 were rejected. See [capacity testing](docs/capacity.md), including what it does not check.
+
 ### Live testnet smoke test
 
-`meter run` was tested against the Stellar Testnet RPC (`https://soroban-testnet.stellar.org`) using the native XLM SAC (`CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC`). The read-only `balance` call in `testnet-smoke.scenarios.json` was simulated, not submitted, and the report is saved as `testnet-report.json` (CPU 141,406 instructions, 144 read bytes, 0 write bytes, min fee 7,166 stroops). The RPC did not return a memory figure, so `memBytes` is `null` in this report; see [what the numbers mean](docs/troubleshooting.md#what-the-numbers-mean). State-changing calls have not been tested against a live network yet.
+`meter run` was tested against the Stellar Testnet RPC (`https://soroban-testnet.stellar.org`) using the native XLM SAC (`CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC`). The read-only `balance` call in `testnet-smoke.scenarios.json` was simulated, not submitted, and the report is saved as `testnet-report.json` (CPU 141,406 instructions, 144 read bytes, 0 write bytes, min fee 7,166 stroops). The RPC did not return a memory figure, so `memBytes` is `null` in this report; see [what the numbers mean](docs/troubleshooting.md#what-the-numbers-mean).
 
 ## Architecture
 
@@ -76,7 +88,7 @@ Each module is a workspace package with its own tests, docs page and `module:<na
 | core | [`packages/core`](packages/core) | Decode simulation results, build and validate reports, diff them | [module-core](docs/module-core.md) |
 | rpc | [`packages/rpc`](packages/rpc) | `simulateTransaction` client with timeouts and retries, network presets | [module-rpc](docs/module-rpc.md) |
 | report | [`packages/report`](packages/report) | Plain-text tables and Markdown output | [module-report](docs/module-report.md) |
-| cli | [`packages/cli`](packages/cli) | The `meter` command: `run`, `show`, `diff` | [module-cli](docs/module-cli.md) |
+| cli | [`packages/cli`](packages/cli) | The `meter` command: `run`, `show`, `diff`, `capacity` | [module-cli](docs/module-cli.md) |
 | action | [`packages/action`](packages/action) | Composite GitHub Action | [module-action](docs/module-action.md) |
 
 ## Configuration
@@ -91,11 +103,11 @@ Scenarios file fields (full reference: [docs/configuration.md](docs/configuratio
 | `scenarios[].name` | required | Unique name used to match scenarios between reports. |
 | `scenarios[].transaction` | required | Base64 transaction envelope with one `invokeHostFunction` operation. |
 
-CLI exit codes: `0` success, `1` failed scenario or regression, `2` usage or input error, `3` unexpected error.
+CLI exit codes: `0` success, `1` failed scenario, regression or too little capacity, `2` usage or input error, `3` unexpected error.
 
 ## Docs
 
-[Install](docs/install.md) · [Configuration](docs/configuration.md) · [Troubleshooting](docs/troubleshooting.md) · [Architecture](docs/architecture.md) · [Comparison with other tools](docs/comparison.md) · [Development](docs/DEVELOPMENT.md) · [ROADMAP](ROADMAP.md) · [CONTRIBUTING](CONTRIBUTING.md) · [ISSUES](ISSUES.md) · [CHANGELOG](CHANGELOG.md)
+[Install](docs/install.md) · [Configuration](docs/configuration.md) · [Capacity testing](docs/capacity.md) · [Troubleshooting](docs/troubleshooting.md) · [Architecture](docs/architecture.md) · [Comparison with other tools](docs/comparison.md) · [Development](docs/DEVELOPMENT.md) · [ROADMAP](ROADMAP.md) · [CONTRIBUTING](CONTRIBUTING.md) · [ISSUES](ISSUES.md) · [CHANGELOG](CHANGELOG.md)
 
 ## Contributing
 

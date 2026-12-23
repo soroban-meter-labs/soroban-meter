@@ -21,18 +21,15 @@ The first release. Measuring and comparing should be correct and safe before any
 - Custom HTTP headers for RPC providers ([#21](https://github.com/soroban-meter-labs/soroban-meter/issues/21))
 - JSON output for `meter diff` ([#37](https://github.com/soroban-meter-labs/soroban-meter/issues/37))
 
-## Exploring: capacity testing
+## Capacity testing (experimental)
 
-**This is not a feature yet and may not become one.**
+Tools that compare costs measure a call at the input sizes you give them. The question here is different: how large can the input get before the call no longer fits in a transaction? `meter capacity` searches for that size. See [capacity testing](docs/capacity.md) for how it works, what was tested and what it does not check.
 
-Tools that compare costs, including this one, measure a call at the input sizes you give them. The question here is different: how large can the input get before the call no longer fits in a transaction?
+It gave the same boundary as real testnet submissions for two test contracts. What is not known yet is whether developers want it, and how well it does on larger contracts. Next steps, all *ideas*:
 
-One experiment was run on testnet on 2026-12-23, with a contract function that writes one ledger entry per account:
-
-- Simulation succeeded for 300 accounts.
-- The network allows 200 written entries per transaction. Submitting 200 accounts worked. Submitting 201 was rejected.
-
-So a successful simulation does not mean a call can run. A search for the largest size that fits could report that before users hit it. What is not known yet: whether it gives useful answers for real contracts, and whether developers want it.
+- An example contract in Rust, with its capacity file
+- Check transaction size, memory and disk read entries too
+- Run it from the GitHub Action
 
 ## Not planned
 
