@@ -1,6 +1,6 @@
 # Issues
 
-68 open and 13 closed when this file was generated with `npm run issues:md`. GitHub has the [current list](https://github.com/soroban-meter-labs/soroban-meter/issues).
+67 open and 14 closed when this file was generated with `npm run issues:md`. GitHub has the [current list](https://github.com/soroban-meter-labs/soroban-meter/issues).
 
 Claim an issue by commenting on it and wait to be assigned. See [CONTRIBUTING.md](CONTRIBUTING.md).
 
@@ -60,7 +60,6 @@ Claim an issue by commenting on it and wait to be assigned. See [CONTRIBUTING.md
 | [#10](https://github.com/soroban-meter-labs/soroban-meter/issues/10) Validate metric field types in validateReport | medium | v0.1.x |  |
 | [#11](https://github.com/soroban-meter-labs/soroban-meter/issues/11) Report scenarios that already failed in the baseline | medium | v0.1.x |  |
 | [#83](https://github.com/soroban-meter-labs/soroban-meter/issues/83) Check the transaction size in meter capacity | medium | v0.3 |  |
-| [#93](https://github.com/soroban-meter-labs/soroban-meter/issues/93) meter diff says OK when two reports have no scenario in common | medium | v0.1 |  |
 | [#110](https://github.com/soroban-meter-labs/soroban-meter/issues/110) Check the number of disk reads in meter capacity | high | v0.3 |  |
 
 ## module:report
@@ -117,3 +116,4 @@ Claim an issue by commenting on it and wait to be assigned. See [CONTRIBUTING.md
 - [#54](https://github.com/soroban-meter-labs/soroban-meter/issues/54) meter run loses all results when the --out directory does not exist
 - [#55](https://github.com/soroban-meter-labs/soroban-meter/issues/55) API keys in rpcUrl are written to report.json and echoed in errors
 - [#90](https://github.com/soroban-meter-labs/soroban-meter/issues/90) meter crashes on command names such as toString
+- [#93](https://github.com/soroban-meter-labs/soroban-meter/issues/93) meter diff says OK when two reports have no scenario in common
