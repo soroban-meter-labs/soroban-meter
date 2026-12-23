@@ -8,7 +8,7 @@ Every planned item links to an issue. Items marked *idea* have no issue yet.
 
 The first release. Measuring and comparing should be correct and safe before anything is added.
 
-- Keep API keys out of reports and errors ([#55](https://github.com/soroban-meter-labs/soroban-meter/issues/55))
+- Keep API keys out of reports and errors ([#55](https://github.com/soroban-meter-labs/soroban-meter/issues/55), done)
 - Report scenarios that already failed in the baseline ([#11](https://github.com/soroban-meter-labs/soroban-meter/issues/11))
 - Validate metric types when loading a report ([#10](https://github.com/soroban-meter-labs/soroban-meter/issues/10))
 - Notice when two reports come from different networks ([#56](https://github.com/soroban-meter-labs/soroban-meter/issues/56))
