@@ -49,3 +49,16 @@ Every transfer emits an event, and the network limits the total size of events. 
 ## Send it for real
 
 Execution can need more CPU instructions than simulation reports. If a large payout fails with `resource_limit_exceeded`, add for example `--instruction-leeway 60000000` to `stellar contract invoke`.
+
+## Known advisories
+
+Checked on 2026-12-23. Security scanners report four advisories for this example's `Cargo.lock`. All come from the dependencies of `soroban-sdk` 30.1.0, the newest version, and `cargo update` finds no compatible fix.
+
+| Crate | Advisory | About |
+| --- | --- | --- |
+| `chrono` | [RUSTSEC-2026-0543](https://osv.dev/RUSTSEC-2026-0543) | No longer maintained |
+| `paste` | [RUSTSEC-2024-0436](https://osv.dev/RUSTSEC-2024-0436) | No longer maintained |
+| `crypto-bigint` | [RUSTSEC-2026-0387](https://osv.dev/RUSTSEC-2026-0387) | Timing of some operations |
+| `curve25519-dalek` | [RUSTSEC-2026-0620](https://osv.dev/RUSTSEC-2026-0620) | Arithmetic bug with AVX-512 |
+
+They are used to build and test the contract on your computer. `cargo tree` does not list them among the crates compiled into the contract. The soroban-meter packages do not use Rust.
