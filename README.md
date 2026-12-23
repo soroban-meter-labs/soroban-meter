@@ -67,17 +67,28 @@ Real testnet submissions agreed: 87 recipients went through and 88 were rejected
 
 ## Architecture
 
+```mermaid
+flowchart LR
+    scenarios[/"Scenarios file"/] --> cli
+    capacity[/"Capacity file"/] --> cli
+    action["action<br/>GitHub Action"] --> cli
+
+    subgraph packages["soroban-meter packages"]
+        cli["cli<br/>the meter command"]
+        rpc["rpc<br/>requests and retries"]
+        core["core<br/>decode, compare, find limits"]
+        report["report<br/>text and Markdown"]
+        cli --> rpc
+        cli --> core
+        cli --> report
+    end
+
+    rpc <--> network[("Soroban RPC")]
+    cli --> json[/"JSON report"/]
+    report --> out["Terminal or<br/>job summary"]
 ```
-  scenarios.json ──▶ cli ──▶ rpc ──────────▶ Soroban RPC (simulateTransaction)
-                      │       │
-                      │       ▼ result
-                      │     core: parseSimulation ──▶ report.json
-                      │
-                      ├──▶ core: diffReports(base, head) ──▶ regressions? exit code
-                      └──▶ report: table / Markdown ──▶ terminal, PR summary
-                      
-  action: runs the cli in GitHub Actions and writes the diff to the job summary
-```
+
+The packages are JavaScript. The [example contract](examples/payout/README.md) they are tested with is Rust. For how a run works step by step, see [architecture](docs/architecture.md).
 
 ## Modules
 
