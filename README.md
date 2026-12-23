@@ -7,7 +7,7 @@
 
 Soroban contracts run under hard resource limits, and fees follow resource use. A small refactor can push a function over a limit or double its fee, and teams usually find out late. soroban-meter turns the RPC's `simulateTransaction` result into a small JSON report, and `meter diff` compares two reports and exits non-zero on a regression.
 
-> **Status: v0.1.** The core, RPC client, report renderers, CLI and GitHub Action work and are tested. See [what the numbers mean](docs/troubleshooting.md#what-the-numbers-mean) before you trust a threshold. The GitHub Action was run from a second repository, [action-smoke](https://github.com/soroban-meter-labs/action-smoke), on 2026-12-23: [one job passed against a matching baseline and one failed on a regression, as intended](https://github.com/soroban-meter-labs/action-smoke/actions/runs/51331845335). That covered one read-only testnet call on a Linux runner.
+> **Status: early version, [v0.1.0](https://github.com/soroban-meter-labs/soroban-meter/releases/tag/v0.1.0).** It was tested on testnet, not on mainnet. The core, RPC client, report renderers, CLI and GitHub Action work and are tested. See [what the numbers mean](docs/troubleshooting.md#what-the-numbers-mean) before you trust a threshold. The GitHub Action was run from a second repository, [action-smoke](https://github.com/soroban-meter-labs/action-smoke), on 2026-12-23: [one job passed against a matching baseline and one failed on a regression, as intended](https://github.com/soroban-meter-labs/action-smoke/actions/runs/51331845335). That covered one read-only testnet call on a Linux runner.
 
 ## Quickstart (2 minutes, no Stellar account needed)
 

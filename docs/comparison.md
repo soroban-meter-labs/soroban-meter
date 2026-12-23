@@ -25,7 +25,7 @@ Budget Gate is the closest tool. It uses the same method: simulate calls through
 | | Budget Gate | soroban-meter |
 | --- | --- | --- |
 | Measures with | RPC `simulateTransaction` | RPC `simulateTransaction` |
-| Released builds | Yes, for Linux, macOS and Windows | No release yet |
+| Released builds | Yes, for Linux, macOS and Windows | No, the release is source code (v0.1.0) |
 | Compares with a baseline | Yes | Yes |
 | Thresholds per contract function | Yes | No |
 | Shows the share of network limits used | Yes, read live | Only in `meter capacity`, read live |

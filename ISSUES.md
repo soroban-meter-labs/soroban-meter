@@ -1,6 +1,6 @@
 # Issues
 
-69 open and 12 closed when this file was generated with `npm run issues:md`. GitHub has the [current list](https://github.com/soroban-meter-labs/soroban-meter/issues).
+68 open and 13 closed when this file was generated with `npm run issues:md`. GitHub has the [current list](https://github.com/soroban-meter-labs/soroban-meter/issues).
 
 Claim an issue by commenting on it and wait to be assigned. See [CONTRIBUTING.md](CONTRIBUTING.md).
 
@@ -11,7 +11,7 @@ Claim an issue by commenting on it and wait to be assigned. See [CONTRIBUTING.md
 | [#41](https://github.com/soroban-meter-labs/soroban-meter/issues/41) Add a full workflow example to docs/module-action.md | trivial | v0.2 | yes |
 | [#42](https://github.com/soroban-meter-labs/soroban-meter/issues/42) Upload meter-report.json as a workflow artifact | trivial | v0.3 |  |
 | [#43](https://github.com/soroban-meter-labs/soroban-meter/issues/43) Forward a metrics input to meter diff | trivial | v0.3 |  |
-| [#112](https://github.com/soroban-meter-labs/soroban-meter/issues/112) Let Dependabot watch the published GitHub Action | trivial | v0.1 | yes |
+| [#112](https://github.com/soroban-meter-labs/soroban-meter/issues/112) Let Dependabot watch the published GitHub Action | trivial | v0.1.x | yes |
 | [#61](https://github.com/soroban-meter-labs/soroban-meter/issues/61) Expose passed and report-path outputs from the GitHub Action | medium | v0.3 |  |
 | [#84](https://github.com/soroban-meter-labs/soroban-meter/issues/84) Run meter capacity from the GitHub Action | medium | v0.3 |  |
 | [#44](https://github.com/soroban-meter-labs/soroban-meter/issues/44) Post the diff as a pull request comment | high | v0.3 |  |
@@ -23,18 +23,17 @@ Claim an issue by commenting on it and wait to be assigned. See [CONTRIBUTING.md
 | [#31](https://github.com/soroban-meter-labs/soroban-meter/issues/31) Add --allow-failures to meter run | trivial | v0.2 |  |
 | [#32](https://github.com/soroban-meter-labs/soroban-meter/issues/32) Colorize status in text output | trivial | v0.3 |  |
 | [#33](https://github.com/soroban-meter-labs/soroban-meter/issues/33) Detect the placeholder transaction from the example scenarios file | trivial | v0.2 | yes |
-| [#34](https://github.com/soroban-meter-labs/soroban-meter/issues/34) Test the added and removed scenario output of meter diff | trivial | v0.1 | yes |
+| [#34](https://github.com/soroban-meter-labs/soroban-meter/issues/34) Test the added and removed scenario output of meter diff | trivial | v0.1.x | yes |
 | [#57](https://github.com/soroban-meter-labs/soroban-meter/issues/57) Print per-scenario progress to stderr during meter run | trivial | v0.2 | yes |
-| [#60](https://github.com/soroban-meter-labs/soroban-meter/issues/60) Add unit tests for every validation branch of loadScenarios | trivial | v0.1 | yes |
-| [#90](https://github.com/soroban-meter-labs/soroban-meter/issues/90) meter crashes on command names such as toString | trivial | v0.1 | yes |
-| [#91](https://github.com/soroban-meter-labs/soroban-meter/issues/91) JSON files saved by Windows PowerShell are rejected | trivial | v0.1 | yes |
-| [#92](https://github.com/soroban-meter-labs/soroban-meter/issues/92) meter run loses all results when --out is a directory | trivial | v0.1 | yes |
-| [#94](https://github.com/soroban-meter-labs/soroban-meter/issues/94) meter diff does not say when a metric could not be compared | trivial | v0.1 |  |
-| [#95](https://github.com/soroban-meter-labs/soroban-meter/issues/95) meter diff lists a metric twice when it is given twice | trivial | v0.1 | yes |
-| [#96](https://github.com/soroban-meter-labs/soroban-meter/issues/96) Validate instructionLeeway, network and rpcUrl in the scenarios file | trivial | v0.1 |  |
+| [#60](https://github.com/soroban-meter-labs/soroban-meter/issues/60) Add unit tests for every validation branch of loadScenarios | trivial | v0.1.x | yes |
+| [#91](https://github.com/soroban-meter-labs/soroban-meter/issues/91) JSON files saved by Windows PowerShell are rejected | trivial | v0.1.x | yes |
+| [#92](https://github.com/soroban-meter-labs/soroban-meter/issues/92) meter run loses all results when --out is a directory | trivial | v0.1.x | yes |
+| [#94](https://github.com/soroban-meter-labs/soroban-meter/issues/94) meter diff does not say when a metric could not be compared | trivial | v0.1.x |  |
+| [#95](https://github.com/soroban-meter-labs/soroban-meter/issues/95) meter diff lists a metric twice when it is given twice | trivial | v0.1.x | yes |
+| [#96](https://github.com/soroban-meter-labs/soroban-meter/issues/96) Validate instructionLeeway, network and rpcUrl in the scenarios file | trivial | v0.1.x |  |
 | [#105](https://github.com/soroban-meter-labs/soroban-meter/issues/105) Add --min-delta to meter diff | trivial | v0.2 |  |
 | [#107](https://github.com/soroban-meter-labs/soroban-meter/issues/107) Add --fail-on-removed to meter diff | trivial | v0.2 |  |
-| [#108](https://github.com/soroban-meter-labs/soroban-meter/issues/108) Give clear errors when the capacity build program cannot start | trivial | v0.1 |  |
+| [#108](https://github.com/soroban-meter-labs/soroban-meter/issues/108) Give clear errors when the capacity build program cannot start | trivial | v0.1.x |  |
 | [#35](https://github.com/soroban-meter-labs/soroban-meter/issues/35) Support per-command help | medium | v0.2 |  |
 | [#36](https://github.com/soroban-meter-labs/soroban-meter/issues/36) Add --concurrency to meter run | medium | v0.3 |  |
 | [#37](https://github.com/soroban-meter-labs/soroban-meter/issues/37) Add --json to meter diff | medium | v0.2 |  |
@@ -54,12 +53,12 @@ Claim an issue by commenting on it and wait to be assigned. See [CONTRIBUTING.md
 
 | Issue | Effort | Milestone | Good first issue |
 | --- | --- | --- | --- |
-| [#6](https://github.com/soroban-meter-labs/soroban-meter/issues/6) parseThreshold accepts hex and exponent notation | trivial | v0.1 |  |
-| [#7](https://github.com/soroban-meter-labs/soroban-meter/issues/7) Surface restorePreamble in parseSimulation | trivial | v0.1 |  |
+| [#6](https://github.com/soroban-meter-labs/soroban-meter/issues/6) parseThreshold accepts hex and exponent notation | trivial | v0.1.x |  |
+| [#7](https://github.com/soroban-meter-labs/soroban-meter/issues/7) Surface restorePreamble in parseSimulation | trivial | v0.1.x |  |
 | [#8](https://github.com/soroban-meter-labs/soroban-meter/issues/8) Add an optional meta object to createReport | trivial | v0.3 |  |
-| [#56](https://github.com/soroban-meter-labs/soroban-meter/issues/56) diffReports silently compares reports from different networks | trivial | v0.1 |  |
-| [#10](https://github.com/soroban-meter-labs/soroban-meter/issues/10) Validate metric field types in validateReport | medium | v0.1 |  |
-| [#11](https://github.com/soroban-meter-labs/soroban-meter/issues/11) Report scenarios that already failed in the baseline | medium | v0.1 |  |
+| [#56](https://github.com/soroban-meter-labs/soroban-meter/issues/56) diffReports silently compares reports from different networks | trivial | v0.1.x |  |
+| [#10](https://github.com/soroban-meter-labs/soroban-meter/issues/10) Validate metric field types in validateReport | medium | v0.1.x |  |
+| [#11](https://github.com/soroban-meter-labs/soroban-meter/issues/11) Report scenarios that already failed in the baseline | medium | v0.1.x |  |
 | [#83](https://github.com/soroban-meter-labs/soroban-meter/issues/83) Check the transaction size in meter capacity | medium | v0.3 |  |
 | [#93](https://github.com/soroban-meter-labs/soroban-meter/issues/93) meter diff says OK when two reports have no scenario in common | medium | v0.1 |  |
 | [#110](https://github.com/soroban-meter-labs/soroban-meter/issues/110) Check the number of disk reads in meter capacity | high | v0.3 |  |
@@ -68,10 +67,10 @@ Claim an issue by commenting on it and wait to be assigned. See [CONTRIBUTING.md
 
 | Issue | Effort | Milestone | Good first issue |
 | --- | --- | --- | --- |
-| [#24](https://github.com/soroban-meter-labs/soroban-meter/issues/24) formatPct prints -0.0% for tiny decreases | trivial | v0.1 |  |
+| [#24](https://github.com/soroban-meter-labs/soroban-meter/issues/24) formatPct prints -0.0% for tiny decreases | trivial | v0.1.x |  |
 | [#25](https://github.com/soroban-meter-labs/soroban-meter/issues/25) Add status icons to the Markdown diff table | trivial | v0.3 |  |
 | [#26](https://github.com/soroban-meter-labs/soroban-meter/issues/26) Truncate long error messages in renderReportTable | trivial | v0.3 |  |
-| [#27](https://github.com/soroban-meter-labs/soroban-meter/issues/27) Add golden-file tests for renderReportMarkdown | trivial | v0.1 | yes |
+| [#27](https://github.com/soroban-meter-labs/soroban-meter/issues/27) Add golden-file tests for renderReportMarkdown | trivial | v0.1.x | yes |
 | [#59](https://github.com/soroban-meter-labs/soroban-meter/issues/59) Show network and generation time above the table in meter show | trivial | v0.3 |  |
 | [#82](https://github.com/soroban-meter-labs/soroban-meter/issues/82) Show footprint entries and event bytes in report tables | trivial | v0.3 |  |
 | [#28](https://github.com/soroban-meter-labs/soroban-meter/issues/28) Add renderReportCsv | medium | v0.3 |  |
@@ -83,9 +82,9 @@ Claim an issue by commenting on it and wait to be assigned. See [CONTRIBUTING.md
 | Issue | Effort | Milestone | Good first issue |
 | --- | --- | --- | --- |
 | [#15](https://github.com/soroban-meter-labs/soroban-meter/issues/15) Add a futurenet preset to NETWORKS | trivial | v0.2 | yes |
-| [#58](https://github.com/soroban-meter-labs/soroban-meter/issues/58) Reject a non-base64 transaction before calling the RPC | trivial | v0.1 |  |
-| [#98](https://github.com/soroban-meter-labs/soroban-meter/issues/98) A null JSON response from the RPC causes a TypeError | trivial | v0.1 | yes |
-| [#99](https://github.com/soroban-meter-labs/soroban-meter/issues/99) Retry when the connection drops while the response is read | trivial | v0.1 |  |
+| [#58](https://github.com/soroban-meter-labs/soroban-meter/issues/58) Reject a non-base64 transaction before calling the RPC | trivial | v0.1.x |  |
+| [#98](https://github.com/soroban-meter-labs/soroban-meter/issues/98) A null JSON response from the RPC causes a TypeError | trivial | v0.1.x | yes |
+| [#99](https://github.com/soroban-meter-labs/soroban-meter/issues/99) Retry when the connection drops while the response is read | trivial | v0.1.x |  |
 | [#20](https://github.com/soroban-meter-labs/soroban-meter/issues/20) Honor Retry-After on HTTP 429 | medium | v0.2 |  |
 | [#21](https://github.com/soroban-meter-labs/soroban-meter/issues/21) Allow custom HTTP headers for RPC providers | medium | v0.2 |  |
 | [#22](https://github.com/soroban-meter-labs/soroban-meter/issues/22) Add a getLatestLedger helper | medium | v0.2 |  |
@@ -117,3 +116,4 @@ Claim an issue by commenting on it and wait to be assigned. See [CONTRIBUTING.md
 - [#23](https://github.com/soroban-meter-labs/soroban-meter/issues/23) Escape pipes in scenario names in Markdown tables
 - [#54](https://github.com/soroban-meter-labs/soroban-meter/issues/54) meter run loses all results when the --out directory does not exist
 - [#55](https://github.com/soroban-meter-labs/soroban-meter/issues/55) API keys in rpcUrl are written to report.json and echoed in errors
+- [#90](https://github.com/soroban-meter-labs/soroban-meter/issues/90) meter crashes on command names such as toString
