@@ -1,10 +1,39 @@
 name: Label module
-on: pull_request_target
+# GitHub blocks pull_request_target in public repositories by default since 2026-12-02, and
+# pull_request gets a read-only token for forks. So this runs from the default branch on a
+# schedule and labels open pull requests through the API. It never checks out or runs their code.
+on:
+  schedule:
+    - cron: '17 */3 * * *'
+  workflow_dispatch:
+    inputs:
+      pr:
+        description: Label only this pull request number (default is every open one)
+        required: false
+        default: ''
 permissions:
   contents: read
   pull-requests: write
+concurrency: label-module
 jobs:
   label:
     runs-on: ubuntu-latest
     steps:
+      - name: List pull requests to label
+        id: prs
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          PR: ${{ inputs.pr }}
+        run: |
+          if [ -n "$PR" ]; then
+            if ! [[ "$PR" =~ ^[0-9]+$ ]]; then echo "pr must be a number"; exit 1; fi
+            numbers="$PR"
+          else
+            numbers="$(gh pr list --state open --limit 100 --json number --jq '.[].number')"
+          fi
+          { echo 'numbers<<EOF'; echo "$numbers"; echo 'EOF'; } >> "$GITHUB_OUTPUT"
       - uses: actions/labeler@v7
+        if: steps.prs.outputs.numbers != ''
+        with:
+          pr-number: ${{ steps.prs.outputs.numbers }}
