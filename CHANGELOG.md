@@ -19,3 +19,4 @@ All notable changes are recorded here. Format: [Keep a Changelog](https://keepac
 - `core`: `parseSimulation` documents its return value with a `Measurement` JSDoc typedef, so editors autocomplete its fields (#5).
 - `cli`: `meter run` fails with exit code 2 before any RPC call when the `--out` directory does not exist (#54).
 - `rpc`: `simulateTransaction` throws `TypeError` before sending when `timeoutMs` is not a positive integer or `retries` or `retryDelayMs` is not a non-negative integer. `retries: NaN` used to retry forever (#17).
+- `cli`, `rpc`: API keys and credentials in the RPC URL are no longer written to reports or repeated in error messages. Adds `redactUrl` (#55).
