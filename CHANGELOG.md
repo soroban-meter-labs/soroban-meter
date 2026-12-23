@@ -9,6 +9,7 @@ All notable changes are recorded here. Format: [Keep a Changelog](https://keepac
 - `core`: `eventBytes` metric, the size of contract events plus the return value, which the network limits per transaction.
 - `cli`: `meter capacity` (experimental) searches for the largest input that fits the network limits. `core`: `checkLimits` and `findCapacity`.
 - Example: a Rust payout contract with a capacity file, in `examples/payout`. CI runs its tests.
+- Dependabot watches the Rust example, and its README lists the known advisories in `soroban-sdk` dependencies.
 - `rpc`: `getNetworkLimits` reads the current per-transaction limits from the network.
 - `rpc`: `simulateTransaction` client with timeouts and retries, `testnet` preset.
 - Docs: roadmap, development guide and a comparison with other Soroban cost tools.

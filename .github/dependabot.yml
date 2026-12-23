@@ -4,3 +4,10 @@ updates:
     directory: /
     schedule:
       interval: weekly
+  - package-ecosystem: cargo
+    directory: /examples/payout
+    schedule:
+      interval: weekly
+    groups:
+      example-contract:
+        patterns: ['*']
