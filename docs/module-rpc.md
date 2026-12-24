@@ -18,7 +18,7 @@ Package `@soroban-meter/rpc` in `packages/rpc`. The only package that uses the n
 - Defaults: 15 second timeout, 2 retries, 500 ms base delay doubled after each attempt.
 - Each delay is multiplied by a random factor between 0.5 and 1.5, so many runs that hit a rate limit together do not all retry at the same moment. `random` (default `Math.random`) is the jitter source; tests inject it to make delays predictable.
 - Retried: network errors, timeouts, HTTP 429, HTTP 5xx.
-- Not retried: other HTTP errors, JSON-RPC errors, invalid JSON, missing `result`.
+- Not retried: other HTTP errors, JSON-RPC errors, invalid JSON, non-object JSON responses, missing `result`.
 - `instructionLeeway` is sent as `resourceConfig.instructionLeeway` only when you set it.
 - Error messages leave out the RPC URL's credentials, path and query, including when a server or `fetch` echoes them. Pieces shorter than 6 characters are only removed as part of the whole path or URL.
 - `fetchImpl` lets tests inject a fake `fetch`.

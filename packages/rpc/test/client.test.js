@@ -203,3 +203,17 @@ test('truncates the body snippet in the invalid JSON error to 200 characters', a
     },
   );
 });
+
+test('throws a non-retryable RpcError when the JSON response is not an object', async () => {
+  for (const body of [null, 42, 'hello', [1]]) {
+    requests.length = 0;
+    handler = (_req, res) => reply(res, 200, body);
+    await assert.rejects(
+      simulateTransaction({ rpcUrl, transaction: 'AAAA', retries: 2, retryDelayMs: 1 }),
+      (err) => err instanceof RpcError
+        && !err.retryable
+        && /not a JSON-RPC object/.test(err.message),
+    );
+    assert.equal(requests.length, 1);
+  }
+});

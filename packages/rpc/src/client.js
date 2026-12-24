@@ -79,6 +79,9 @@ async function attemptOnce({ url, body, timeoutMs, fetchImpl }) {
   } catch {
     throw rpcError(`RPC returned invalid JSON: ${scrubUrl(raw, url).slice(0, 200)}`, { status: response.status });
   }
+  if (!payload || typeof payload !== 'object' || Array.isArray(payload)) {
+    throw rpcError('RPC response was not a JSON-RPC object', { status: response.status });
+  }
   if (payload.error) {
     throw rpcError(`RPC error ${payload.error.code}: ${payload.error.message}`, {
       code: payload.error.code ?? null,
