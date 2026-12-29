@@ -44,6 +44,13 @@ Modules talk to each other only through their `src/index.js` exports.
 - Keep PRs small and focused, and explain how you verified the change.
 - Write your own code. AI assistance is fine if you understand and can explain every line you submit.
 
+## How we use branches
+
+- **`main` is the only permanent branch.** Every change reaches it through a pull request, and a pull request is merged only when its required checks pass.
+- **Work on a short-lived branch**, in your fork, with a name like `fix/short-topic` or `feat/short-topic`. Open the pull request against `main`. There is no `dev` branch.
+- **Released versions are tags**, such as `v0.1.0`. They are never moved or deleted. `main` can hold changes that are not released yet, so use a tag if you need a fixed version.
+- **A release branch is made only when it is needed.** If an older version needs a fix while `main` already has changes for the next one, the maintainer creates a branch such as `release/0.1` from the last tag of that version. The same fix goes into `main` too.
+
 ## Reviews
 
 The project has one maintainer, [@frankrichard99](https://github.com/frankrichard99), who reviews and merges every pull request. The aim is a first reply within 24 to 48 hours and a review of a ready pull request within 24 to 48 hours. Please respond to review comments promptly.
