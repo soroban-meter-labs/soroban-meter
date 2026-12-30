@@ -13,15 +13,32 @@
 
 # soroban-meter
 
-**Measure what each Soroban contract call costs (CPU instructions, ledger I/O, fees) and fail CI when a change makes it more expensive.** It complements the official [stellar-cli](https://developers.stellar.org/docs/tools/cli/stellar-cli) and Stellar RPC: they build and simulate, soroban-meter records the numbers and compares them over time. It does not replace either.
+**Measure what each Soroban contract call costs (CPU instructions, ledger I/O, fees) and fail CI when a change makes it more expensive.**
 
-Soroban contracts run under hard resource limits, and fees follow resource use. A small refactor can push a function over a limit or double its fee, and teams usually find out late. soroban-meter turns the RPC's `simulateTransaction` result into a small JSON report, and `meter diff` compares two reports and exits non-zero on a regression.
+## The problem
 
-> **Status: early version, [v0.1.0](https://github.com/soroban-meter-labs/soroban-meter/releases/tag/v0.1.0).** It was tested on testnet, not on mainnet. The core, RPC client, report renderers, CLI and GitHub Action work and are tested. See [what the numbers mean](docs/troubleshooting.md#what-the-numbers-mean) before you trust a threshold. The GitHub Action was run from a second repository, [action-smoke](https://github.com/soroban-meter-labs/action-smoke), on 2026-12-23: [one job passed against a matching baseline and one failed on a regression, as intended](https://github.com/soroban-meter-labs/action-smoke/actions/runs/51331845335). That covered one read-only testnet call on a Linux runner.
+Soroban contracts run under hard resource limits, and fees follow resource use. A small refactor can push a function over a limit or double its fee, and nothing in a normal test run says so. Teams usually find out late.
 
-## Quickstart (2 minutes, no Stellar account needed)
+## What it does
 
-Needs **Node 22+**. There are no runtime dependencies.
+- **Measures.** `meter run` simulates your calls through a Soroban RPC and saves the numbers as a small JSON report.
+- **Compares.** `meter diff` compares two reports and exits with code 1 when a cost rose by more than you allow.
+- **Finds the limit** (experimental). `meter capacity` searches for the largest input that still fits in one transaction.
+
+It works next to the official [stellar-cli](https://developers.stellar.org/docs/tools/cli/stellar-cli) and Stellar RPC and does not replace either. They build and simulate; soroban-meter records the numbers and compares them over time.
+
+## Status
+
+- **Early version.** [v0.1.0](https://github.com/soroban-meter-labs/soroban-meter/releases/tag/v0.1.0) is the first release, and it is source code only. There is no npm package yet.
+- **Testnet only.** It was tested on testnet and never on mainnet. [What was tested on testnet](docs/testnet-results.md) has the calls, numbers and dates.
+- **Working and tested:** the core, RPC client, report renderers, CLI and GitHub Action.
+- **Lightly tested:** the GitHub Action ran from a second repository, with one read-only call on a Linux runner. `meter capacity` was compared with real submissions for two contracts.
+
+Read [what the numbers mean](docs/troubleshooting.md#what-the-numbers-mean) before you trust a threshold, and see [what soroban-meter promises](docs/guarantees.md), with the test behind each promise.
+
+## Quick start
+
+Two minutes, and no Stellar account. You need **Node 22+**; there are no runtime dependencies.
 
 ```bash
 git clone https://github.com/soroban-meter-labs/soroban-meter
@@ -31,25 +48,27 @@ npm test
 npm run demo      # shows a sample report and a sample regression, from committed fixtures
 ```
 
-Or open the repo in a Codespace / dev container: it runs `npm install && npm test` for you ([`.devcontainer/devcontainer.json`](.devcontainer/devcontainer.json)).
+A Codespace or dev container runs the install and the tests for you ([`.devcontainer/devcontainer.json`](.devcontainer/devcontainer.json)).
 
-### Measure a real contract
+> **Do not run `npx meter`.** The npm package named `meter` is an unrelated project.
 
-For a full example from an empty folder, follow the [testnet tutorial](docs/tutorial-testnet.md). In short:
+### Measure your own contract
 
-1. Build the transaction for one call with stellar-cli (check `stellar contract invoke --help` for your version):
+The [testnet tutorial](docs/tutorial-testnet.md) starts from an empty folder. In short:
+
+1. Build the transaction for one call with stellar-cli. It prints a base64 transaction envelope (check `stellar contract invoke --help` for your version):
 
    ```bash
    stellar contract invoke --id <CONTRACT_ID> --source <IDENTITY> --network testnet --build-only -- transfer --from <A> --to <B> --amount 10
    ```
 
-   It prints a base64 transaction envelope.
-2. Put it in a scenarios file (see [`examples/scenarios.example.json`](examples/scenarios.example.json)):
+2. Put it in a scenarios file, like [`examples/scenarios.example.json`](examples/scenarios.example.json):
 
    ```json
    { "network": "testnet", "scenarios": [{ "name": "token.transfer", "transaction": "AAAAAgAAAA..." }] }
    ```
-3. Measure, then compare after your change. Run these from your contract's folder, with `../soroban-meter` replaced by the path to your clone:
+
+3. Measure before and after your change. Run this from your contract's folder, with `../soroban-meter` replaced by the path to your clone:
 
    ```bash
    node ../soroban-meter/packages/cli/bin/meter.js run meter.scenarios.json --out base.json      # on main
@@ -57,11 +76,11 @@ For a full example from an empty folder, follow the [testnet tutorial](docs/tuto
    node ../soroban-meter/packages/cli/bin/meter.js diff base.json head.json --max-increase 5%    # exit 1 on regression
    ```
 
-> **Do not run `npx meter`.** soroban-meter is not published to npm yet, and the npm package named `meter` is an unrelated project.
+Every field, option and exit code is in [configuration](docs/configuration.md). In GitHub Actions, use the [Action](docs/module-action.md).
 
-### Find the largest input that fits (experimental)
+### Find the largest input that fits
 
-A simulation can succeed for a call the network then rejects. `meter capacity` searches for the largest input that stays within the network's limits:
+A simulation can succeed for a call the network then rejects. `meter capacity` looks for that boundary:
 
 ```
 payout.pay
@@ -69,13 +88,9 @@ payout.pay
   88 does not fit: eventBytes 16,548 is over the limit of 16,384
 ```
 
-Real testnet submissions agreed: 87 recipients went through and 88 were rejected. See [capacity testing](docs/capacity.md), including what it does not check.
+Real testnet submissions agreed: 87 recipients went through and 88 were rejected. See [capacity testing](docs/capacity.md).
 
-### Live testnet smoke test
-
-`meter run` was tested against the Stellar Testnet RPC (`https://soroban-testnet.stellar.org`) using the native XLM SAC (`CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC`). The read-only `balance` call in `testnet-smoke.scenarios.json` was simulated, not submitted, and the report is saved as `testnet-report.json` (CPU 141,406 instructions, 144 read bytes, 0 write bytes, min fee 7,166 stroops). The RPC did not return a memory figure, so `memBytes` is `null` in this report; see [what the numbers mean](docs/troubleshooting.md#what-the-numbers-mean).
-
-## Architecture
+## How it works
 
 ```mermaid
 flowchart LR
@@ -98,33 +113,53 @@ flowchart LR
     report --> out["Terminal or<br/>job summary"]
 ```
 
-The packages are JavaScript. The [example contract](examples/payout/README.md) they are tested with is Rust. For how a run works step by step, see [architecture](docs/architecture.md).
+The RPC's `simulateTransaction` returns the resources a call should reserve. soroban-meter decodes them, writes a report, and compares reports without going back to the network, so a baseline can be committed next to your code. The packages are JavaScript; the [example contract](examples/payout/README.md) is Rust. [Architecture](docs/architecture.md) shows a run step by step and what each package does.
 
-## Modules
+## Limits
 
-Each module is a workspace package with its own tests, docs page and `module:<name>` label.
+- **The numbers are estimates.** They are reservations recommended by a simulation, and they move a little with ledger state.
+- **It needs a deployed contract and an RPC.** Tools that measure inside `cargo test` need neither.
+- **Memory is often missing.** The RPC may not return it. A missing value is shown as missing and never counts as a regression.
+- **`meter capacity` does not check every limit.** Memory, transaction size and the number of disk reads are [not checked](docs/capacity.md#what-it-does-not-tell-you).
+- **It does not show which line is expensive**, send transactions, or handle private keys.
 
-| Module | Package | What it does | Docs |
-| --- | --- | --- | --- |
-| core | [`packages/core`](packages/core) | Decode simulation results, build and validate reports, diff them | [module-core](docs/module-core.md) |
-| rpc | [`packages/rpc`](packages/rpc) | `simulateTransaction` client with timeouts and retries, network presets | [module-rpc](docs/module-rpc.md) |
-| report | [`packages/report`](packages/report) | Plain-text tables and Markdown output | [module-report](docs/module-report.md) |
-| cli | [`packages/cli`](packages/cli) | The `meter` command: `run`, `show`, `diff`, `capacity` | [module-cli](docs/module-cli.md) |
-| action | [`packages/action`](packages/action) | Composite GitHub Action | [module-action](docs/module-action.md) |
+## Closest tools
 
-## Configuration
+- **[Budget Gate](https://github.com/BudgetGate/soroban-budget-core)** uses the same method and does more for pull requests today: comments, cost history and released builds.
+- **[soroban-budget-assert](https://github.com/Tollcraft/soroban-budget-assert)** puts limits inside your Rust tests, with no deployed contract.
 
-Scenarios file fields (full reference: [docs/configuration.md](docs/configuration.md)):
+soroban-meter is the one to pick for a small Node tool or library, a comparison that includes the resource fee, or the search for the largest input. The [full comparison](docs/comparison.md) covers more tools and says when another one is the better choice.
 
-| Field | Default | Notes |
-| --- | --- | --- |
-| `network` | `testnet` | `testnet` has a built-in public RPC URL. `mainnet` needs `rpcUrl`. |
-| `rpcUrl` | network preset | Overridden by `--rpc-url`. |
-| `instructionLeeway` | not sent | Sent to the RPC as `resourceConfig.instructionLeeway`. |
-| `scenarios[].name` | required | Unique name used to match scenarios between reports. |
-| `scenarios[].transaction` | required | Base64 transaction envelope with one `invokeHostFunction` operation. |
+## Roadmap
 
-CLI exit codes: `0` success, `1` failed scenario, regression or too little capacity, `2` usage or input error, `3` unexpected error.
+A checked box is in a release unless it says otherwise. [ROADMAP.md](ROADMAP.md) has every step and what is not planned.
+
+**v0.1.0: first release (done)**
+
+- [x] Measure calls and fail CI on a regression
+- [x] Search for the largest input that fits, as an experiment
+- [x] Keep API keys out of reports and errors ([#55](https://github.com/soroban-meter-labs/soroban-meter/issues/55))
+- [x] Fail when a comparison compared nothing ([#93](https://github.com/soroban-meter-labs/soroban-meter/issues/93))
+
+**v0.1.x: numbers you can trust (target: 31 January 2027)**
+
+- [x] A clear error when the RPC answer is not an object ([#98](https://github.com/soroban-meter-labs/soroban-meter/issues/98)), merged but **not released yet**
+- [ ] Report calls that already failed in the baseline ([#11](https://github.com/soroban-meter-labs/soroban-meter/issues/11))
+- [ ] Check metric types when a report is loaded ([#10](https://github.com/soroban-meter-labs/soroban-meter/issues/10))
+- [ ] Notice reports from different networks ([#56](https://github.com/soroban-meter-labs/soroban-meter/issues/56))
+- [ ] Publish the CLI to npm (idea)
+
+**v0.2: easier to set up (target: 31 March 2027)**
+
+- [ ] Start a scenarios file with `meter init` ([#38](https://github.com/soroban-meter-labs/soroban-meter/issues/38))
+- [ ] Build transactions with stellar-cli ([#40](https://github.com/soroban-meter-labs/soroban-meter/issues/40))
+- [ ] JSON output for `meter diff` ([#37](https://github.com/soroban-meter-labs/soroban-meter/issues/37))
+
+**v0.3: clearer results (target: 30 June 2027)**
+
+- [ ] The diff as a pull request comment ([#44](https://github.com/soroban-meter-labs/soroban-meter/issues/44))
+- [ ] Capacity checks from the GitHub Action ([#84](https://github.com/soroban-meter-labs/soroban-meter/issues/84))
+- [ ] Fail when the largest input that fits gets smaller ([#111](https://github.com/soroban-meter-labs/soroban-meter/issues/111))
 
 ## Docs
 
@@ -132,15 +167,18 @@ CLI exit codes: `0` success, `1` failed scenario, regression or too little capac
 | --- | --- |
 | Get started | [Install](docs/install.md), [testnet tutorial](docs/tutorial-testnet.md) |
 | Understand the numbers | [Concepts and glossary](docs/concepts.md), [FAQ](docs/faq.md) |
+| Know what I can rely on | [Guarantees](docs/guarantees.md), [testnet results](docs/testnet-results.md) |
 | Find the largest input that fits | [Capacity testing](docs/capacity.md), [payout example](examples/payout/README.md) |
 | Look something up | [Configuration](docs/configuration.md), [Troubleshooting](docs/troubleshooting.md) |
-| Choose between tools | [Comparison with other tools](docs/comparison.md) |
-| Work on soroban-meter | [CONTRIBUTING](CONTRIBUTING.md), [Development](docs/DEVELOPMENT.md), [Architecture](docs/architecture.md), [Design decisions](docs/decisions.md) |
-| See what is planned or changed | [ROADMAP](ROADMAP.md), [ISSUES](ISSUES.md), [CHANGELOG](CHANGELOG.md) |
+| Work on soroban-meter | [Development](docs/DEVELOPMENT.md), [Architecture](docs/architecture.md), [Design decisions](docs/decisions.md) |
+| Get help or see who decides | [SUPPORT](SUPPORT.md), [GOVERNANCE](GOVERNANCE.md), [MAINTAINERS](MAINTAINERS.md) |
+| See every issue and change | [ISSUES](ISSUES.md), [CHANGELOG](CHANGELOG.md) |
 
 ## Contributing
 
-[Open issues](https://github.com/soroban-meter-labs/soroban-meter/issues) are labelled by module and effort, with good first issues for newcomers. Start with [CONTRIBUTING.md](CONTRIBUTING.md). Comment on an issue to claim it and wait to be assigned.
+[Open issues](https://github.com/soroban-meter-labs/soroban-meter/issues) are labelled by module and effort, with good first issues for newcomers. Comment on one to claim it and wait to be assigned. [CONTRIBUTING.md](CONTRIBUTING.md) shows where each kind of change goes.
+
+Thank you to [@BestBisong](https://github.com/BestBisong), [@Dani-Google](https://github.com/Dani-Google), [@JosephOladele](https://github.com/JosephOladele), [@Mike008-Div](https://github.com/Mike008-Div) and [@Poda204](https://github.com/Poda204), whose work is merged.
 
 ## License
 

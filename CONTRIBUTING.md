@@ -17,6 +17,22 @@ npm run check:docs  # every module has a docs page, relative links resolve
 
 Work on one module with `node --test packages/core/test`. The [development guide](docs/DEVELOPMENT.md) covers setup, common changes and testing, and the [roadmap](ROADMAP.md) says what is planned.
 
+## Where does my change go?
+
+| I want to | Edit | Test | Docs page |
+| --- | --- | --- | --- |
+| Change how costs are decoded | `packages/core/src/parse.js`, `xdr.js`, `events.js` | `packages/core/test/parse.test.js`, `xdr.test.js`, `events.test.js` | `docs/module-core.md` |
+| Change how reports are compared | `packages/core/src/diff.js` | `packages/core/test/diff.test.js` | `docs/module-core.md` |
+| Change requests, retries or network presets | `packages/rpc/src/client.js`, `networks.js` | `packages/rpc/test/client.test.js` | `docs/module-rpc.md` |
+| Change how a table looks | `packages/report/src/table.js`, `markdown.js` | `packages/report/test/report.test.js` | `docs/module-report.md` |
+| Add or change a command or option | `packages/cli/src/commands/`, `packages/cli/src/main.js` | `packages/cli/test/` | `docs/module-cli.md`, `docs/configuration.md` |
+| Work on the capacity search | `packages/core/src/capacity.js`, `packages/cli/src/commands/capacity.js` | `capacity.test.js` in both packages | `docs/capacity.md` |
+| Change the GitHub Action | `packages/action/action.yml` | `packages/action/test/action.test.js` | `docs/module-action.md` |
+| Change the example contract (Rust) | `examples/payout/src/lib.rs` | `examples/payout/src/test.rs` | `examples/payout/README.md` |
+| Fix or add documentation | `docs/`, `README.md` | `npm run check:docs` | the page itself |
+
+The [development guide](docs/DEVELOPMENT.md#common-changes) has steps for adding a metric, a command or an output format. If your change affects something in [the guarantees](docs/guarantees.md), update that page too.
+
 ## Module map
 
 | Module | Folder | Label |
@@ -43,6 +59,22 @@ Modules talk to each other only through their `src/index.js` exports.
 - Keep the project dependency-free unless the issue says otherwise. Ask in the issue before adding a dependency.
 - Keep PRs small and focused, and explain how you verified the change.
 
+Before you open it, check that:
+
+- [ ] the description has `Closes #N`, and the title looks like `fix(rpc): retry after a timeout`
+- [ ] a test fails without your change
+- [ ] `npm run lint`, `npm test` and `npm run check:docs` pass
+- [ ] the docs page and `CHANGELOG.md` say what changed
+- [ ] nothing unrelated is in the diff
+
+### After you open it
+
+1. **Checks start.** If it is your first pull request here, the maintainer has to approve the run first. Tests run on Linux and Windows.
+2. **A `module:*` label is added** by a scheduled job, which can take a few hours.
+3. **The maintainer reviews it**, usually within 24 to 48 hours. If something is missing, you get comments. Push more commits to the same branch.
+4. **It is merged when the required checks pass** and the review is done. `Closes #N` then closes the issue.
+5. **It ships in the next release.** Until then, it is under `[Unreleased]` in the changelog.
+
 ## How we use branches
 
 - **`main` is the only permanent branch.** Every change reaches it through a pull request, and a pull request is merged only when its required checks pass.
@@ -58,6 +90,6 @@ Modules talk to each other only through their `src/index.js` exports.
 
 ## Reviews
 
-The project has one maintainer, [@frankrichard99](https://github.com/frankrichard99), who reviews and merges every pull request. The aim is a first reply within 24 to 48 hours and a review of a ready pull request within 24 to 48 hours. Please respond to review comments promptly.
+The project has one maintainer, [@frankrichard99](https://github.com/frankrichard99), who decides what is merged. [GOVERNANCE.md](GOVERNANCE.md) says how decisions are made, and [SUPPORT.md](SUPPORT.md) where to ask for help. The aim is a first reply within 24 to 48 hours and a review of a ready pull request within 24 to 48 hours. Please respond to review comments promptly.
 
 By contributing you agree to follow our [Code of Conduct](CODE_OF_CONDUCT.md).

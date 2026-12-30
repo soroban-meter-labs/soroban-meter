@@ -20,7 +20,7 @@ Small fixes, released as they are ready. Measuring and comparing should be corre
 - Report scenarios that already failed in the baseline ([#11](https://github.com/soroban-meter-labs/soroban-meter/issues/11))
 - Validate metric types when loading a report ([#10](https://github.com/soroban-meter-labs/soroban-meter/issues/10))
 - Notice when two reports come from different networks ([#56](https://github.com/soroban-meter-labs/soroban-meter/issues/56))
-- Clearer errors for input files and network problems ([#91](https://github.com/soroban-meter-labs/soroban-meter/issues/91), [#92](https://github.com/soroban-meter-labs/soroban-meter/issues/92), [#98](https://github.com/soroban-meter-labs/soroban-meter/issues/98))
+- Clearer errors for input files and network problems ([#91](https://github.com/soroban-meter-labs/soroban-meter/issues/91), [#92](https://github.com/soroban-meter-labs/soroban-meter/issues/92)). A clear error for an RPC answer that is not an object ([#98](https://github.com/soroban-meter-labs/soroban-meter/issues/98)) is merged but not released yet
 - Publish the CLI to npm (*idea*)
 
 ## v0.2: easier to set up

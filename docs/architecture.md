@@ -47,6 +47,18 @@ sequenceDiagram
 
 ## The packages
 
+Each one is a workspace package with its own tests, docs page and `module:<name>` label.
+
+| Package | What it does | Docs |
+| --- | --- | --- |
+| [`packages/core`](../packages/core) | Decode simulation results, build and validate reports, compare them | [module-core](module-core.md) |
+| [`packages/rpc`](../packages/rpc) | `simulateTransaction` client with timeouts and retries, network presets | [module-rpc](module-rpc.md) |
+| [`packages/report`](../packages/report) | Plain-text tables and Markdown output | [module-report](module-report.md) |
+| [`packages/cli`](../packages/cli) | The `meter` command: `run`, `show`, `diff`, `capacity` | [module-cli](module-cli.md) |
+| [`packages/action`](../packages/action) | Composite GitHub Action | [module-action](module-action.md) |
+
+How they divide the work:
+
 - **core** has no dependencies and does no I/O. It turns an RPC `result` into a flat measurement, builds and validates reports, and compares two reports.
 - **rpc** is the only package that talks to the network. It validates input, sends one JSON-RPC request, and retries network errors, timeouts, HTTP 429 and HTTP 5xx with exponential backoff.
 - **report** renders data from core as text and Markdown. It never reads files.
