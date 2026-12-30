@@ -42,7 +42,6 @@ Modules talk to each other only through their `src/index.js` exports.
 - Add or update tests, run `npm run lint`, `npm test` and `npm run check:docs`, update the docs page of the module you changed, and add a line to `CHANGELOG.md` under `[Unreleased]`.
 - Keep the project dependency-free unless the issue says otherwise. Ask in the issue before adding a dependency.
 - Keep PRs small and focused, and explain how you verified the change.
-- Write your own code. AI assistance is fine if you understand and can explain every line you submit.
 
 ## How we use branches
 
@@ -50,6 +49,12 @@ Modules talk to each other only through their `src/index.js` exports.
 - **Work on a short-lived branch**, in your fork, with a name like `fix/short-topic` or `feat/short-topic`. Open the pull request against `main`. There is no `dev` branch.
 - **Released versions are tags**, such as `v0.1.0`. They are never moved or deleted. `main` can hold changes that are not released yet, so use a tag if you need a fixed version.
 - **A release branch is made only when it is needed.** If an older version needs a fix while `main` already has changes for the next one, the maintainer creates a branch such as `release/0.1` from the last tag of that version. The same fix goes into `main` too.
+
+## How we use AI
+
+- **The maintainer works with Claude Code** on code, docs, reviews and replies. Since 30 December 2026, commits it helped to write carry a `Co-Authored-By: Claude` line. The maintainer is responsible for what is merged.
+- **You may use AI too**, if you understand and can explain every line you submit.
+- **The same rules apply to every change**, whoever or whatever wrote it: a pull request, tests, and passing checks.
 
 ## Reviews
 
