@@ -12,7 +12,7 @@ One rule of our own: do not submit work you did not write without saying so. [Ho
 
 ## Reporting a problem
 
-Email franklinrichard2007@gmail.com. Say what happened and where, with links if you have them. You will get a reply within 24 to 48 hours. Reports are handled in confidence, and nobody is told who made a report without that person's permission.
+Use the [private report form](https://github.com/soroban-meter-labs/soroban-meter/security/advisories/new) on GitHub. It is made for security problems, and conduct reports are welcome there too: start the title with "Conduct". Only you and the people who run this repository can see it. Say what happened and where, with links if you have them. You will get a reply within 24 to 48 hours. Reports are handled in confidence, and nobody is told who made a report without that person's permission.
 
 There is one maintainer, who reads these reports. If your report is about the maintainer, or you would rather not write to them, you can [report it to GitHub](https://docs.github.com/en/communities/maintaining-your-safety-on-github/reporting-abuse-or-spam).
 

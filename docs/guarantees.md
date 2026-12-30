@@ -17,7 +17,7 @@ node --test --test-name-pattern="nothing|in common" packages/cli/test/diff-nothi
 3. **A failed call is recorded, not hidden.** Its error is in the output, and `meter run` exits with code 1.
    Tests: *run exits 1 and records the error when a scenario fails* and *run records a network failure as a failed scenario* in [`cli.test.js`](../packages/cli/test/cli.test.js).
 4. **One failed call does not stop the others.** The remaining calls are still measured and saved.
-   **No test yet.** The tests for failed calls use a single call.
+   **No test yet** ([#143](https://github.com/soroban-meter-labs/soroban-meter/issues/143)). The tests for failed calls use a single call.
 
 ## The comparison
 
@@ -42,7 +42,7 @@ node --test --test-name-pattern="nothing|in common" packages/cli/test/diff-nothi
 11. **Build commands do not go through a shell.** Text in an argument cannot start another command. The command itself still runs on your machine, so use only capacity files you trust.
     Test: *build arguments are not run through a shell* in [`capacity.test.js`](../packages/cli/test/capacity.test.js).
 12. **Nothing is submitted to the network.** The code calls two RPC methods, `simulateTransaction` and `getLedgerEntries`, and neither sends a transaction.
-    **No test yet** that would notice a third method.
+    **No test yet** that would notice a third method ([#144](https://github.com/soroban-meter-labs/soroban-meter/issues/144)).
 
 ## Running it
 
@@ -50,7 +50,7 @@ node --test --test-name-pattern="nothing|in common" packages/cli/test/diff-nothi
     Tests: *meter run exits 2 on an unknown option* (and the same for `show` and `diff`) in [`unknown-option.test.js`](../packages/cli/test/unknown-option.test.js), *a missing report file is a usage error that names the file* in [`cli.test.js`](../packages/cli/test/cli.test.js).
 14. **Temporary network problems are retried, and permanent ones are not.** Timeouts, HTTP 429 and HTTP 5xx are retried a limited number of times.
     Tests: *retries HTTP 503 and then succeeds*, *gives up after the configured number of retries* and *does not retry HTTP 400* in [`client.test.js`](../packages/rpc/test/client.test.js).
-    **No test yet** for HTTP 429.
+    **No test yet** for HTTP 429 ([#145](https://github.com/soroban-meter-labs/soroban-meter/issues/145)).
 15. **There are no runtime dependencies.** The packages need only Node and each other.
     Test: *every package, the changelog and the install page have the same version* in [`version.test.js`](../packages/cli/test/version.test.js). It allows only dependencies with this project's own version number, so it fails when somebody adds an outside package with any other version.
 

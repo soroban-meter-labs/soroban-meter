@@ -178,7 +178,9 @@ A checked box is in a release unless it says otherwise. [ROADMAP.md](ROADMAP.md)
 
 [Open issues](https://github.com/soroban-meter-labs/soroban-meter/issues) are labelled by module and effort, with good first issues for newcomers. Comment on one to claim it and wait to be assigned. [CONTRIBUTING.md](CONTRIBUTING.md) shows where each kind of change goes.
 
-Thank you to [@BestBisong](https://github.com/BestBisong), [@Dani-Google](https://github.com/Dani-Google), [@JosephOladele](https://github.com/JosephOladele), [@Mike008-Div](https://github.com/Mike008-Div) and [@Poda204](https://github.com/Poda204), whose work is merged.
+### Contributors
+
+Thank you to [@BestBisong](https://github.com/BestBisong), [@Dani-Google](https://github.com/Dani-Google), [@devchinon](https://github.com/devchinon), [@JosephOladele](https://github.com/JosephOladele), [@Mike008-Div](https://github.com/Mike008-Div) and [@Poda204](https://github.com/Poda204) for their merged work.
 
 ## License
 
