@@ -20,6 +20,7 @@ All notable changes are recorded here. Format: [Keep a Changelog](https://keepac
 - `action`: uses `actions/setup-node@v7` like the workflows, and Dependabot now checks `packages/action` every week (#112).
 
 ### Fixed
+- `rpc`: a connection that drops while the response body is read is retried like other network errors, instead of failing on the first attempt (#99).
 - `cli`: `meter run` exits with code 2 before any RPC call when `--out` is an existing directory (#92).
 - `rpc`: throw `RpcError` when a JSON response parses to `null` or another non-object value (#98).
 - `cli`: `meter diff --metrics cpuInsns,cpuInsns` compared the metric twice and counted its regression twice; each metric is now compared once (#95).

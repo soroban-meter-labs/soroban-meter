@@ -74,7 +74,7 @@ async function attemptOnce({ url, body, timeoutMs, fetchImpl }) {
   try {
     raw = await response.text();
   } catch (cause) {
-    throw rpcError(`failed to read RPC response body: ${cause.message}`, { status: response.status });
+    throw rpcError(`failed to read RPC response body: ${cause.message}`, { status: response.status, retryable: true });
   }
   let payload;
   try {
