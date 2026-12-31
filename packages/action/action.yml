@@ -21,6 +21,10 @@ inputs:
     description: Path to a capacity file. When set, the action runs meter capacity and fails if a call no longer fits. Empty skips it.
     required: false
     default: ''
+  comment:
+    description: Set to true to post or update the Markdown diff as a pull request comment. Requires pull-requests write permission.
+    required: false
+    default: 'false'
 outputs:
   report-path:
     description: Path of the report, relative to the workspace. Empty when no report was written.
@@ -66,13 +70,21 @@ runs:
       env:
         BASELINE: ${{ inputs.baseline }}
         MAX_INCREASE: ${{ inputs.max-increase }}
+        COMMENT: ${{ inputs.comment }}
+        COMMENT_SCRIPT: ${{ github.action_path }}/src/comment.js
+        GITHUB_TOKEN: ${{ github.token }}
         METER: ${{ github.action_path }}/../cli/bin/meter.js
       run: |
-        # Keep the exit code, so `passed` is written before the job fails. With pipefail it is the one of meter.
+        # Keep the exit code, so `passed` is written and the comment is posted before the job fails. With pipefail it
+        # is the one of meter.
         status=0
-        node "$METER" diff "$BASELINE" meter-report.json --max-increase "$MAX_INCREASE" --markdown | tee -a "$GITHUB_STEP_SUMMARY" || status=$?
+        node "$METER" diff "$BASELINE" meter-report.json --max-increase "$MAX_INCREASE" --markdown | tee meter-diff.md | tee -a "$GITHUB_STEP_SUMMARY" || status=$?
         if [ "$status" -eq 0 ]; then passed=true; else passed=false; fi
         echo "passed=$passed" >> "$GITHUB_OUTPUT"
+        # An empty file means that nothing could be compared, and an earlier comment is still worth keeping.
+        if [ "$COMMENT" = "true" ] && [ -s meter-diff.md ]; then
+          node "$COMMENT_SCRIPT" meter-diff.md || true
+        fi
         exit "$status"
     - name: Upload the report
       # always(): the report is needed most when the comparison has failed.

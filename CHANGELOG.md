@@ -5,6 +5,7 @@ All notable changes are recorded here. Format: [Keep a Changelog](https://keepac
 ## [Unreleased]
 
 ### Added
+- `action`: `comment: true` posts and updates a single pull request comment with the Markdown diff, skipping gracefully when write access is unavailable (#44).
 - `docs`: `npm run check:docs` now verifies `#heading` anchors on relative and same-page Markdown links, ignoring headings inside code blocks (#113).
 - `cli`: `meter run` accepts `--concurrency` from 1 to 8 while preserving scenario order (#36).
 - `cli`: `meter run` and `meter capacity` accept `--timeout` and `--retries` for RPC requests (#101).

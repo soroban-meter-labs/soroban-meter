@@ -11,6 +11,7 @@
 | `max-increase` | no | `5%` | Largest allowed increase per metric. |
 | `rpc-url` | no | empty | Required for mainnet; testnet has a built-in default. |
 | `capacity` | no | empty | Path to a [capacity file](capacity.md). When set, the job fails if `meter capacity` exits with a code other than 0, and the result is added to the job summary. |
+| `comment` | no | `false` | Set to `true` to post or update a single pull request comment with the Markdown diff (`<!-- soroban-meter -->`). Needs a `baseline`, because without one there is no diff. Skipped without failing on fork PRs lacking write access. |
 
 The measured report is written to `meter-report.json` in the workspace.
 
@@ -75,7 +76,7 @@ Each entry's `build` command runs on the runner, so it usually needs stellar-cli
 
 - The action runs `npm install` in its own checkout to link the workspace packages. This downloads nothing else because the project has no runtime dependencies, but the runner needs access to the npm registry configuration it normally has.
 - The Action installs Node.js 22 with `actions/setup-node@v7`, the same major version the project's own workflows use.
-- `permissions: contents: read` is enough. The action does not write to the repository or call the GitHub API.
+- `permissions: contents: read` is enough by default. When `comment: true` is enabled, grant `pull-requests: write` so the Action can post and update the pull request comment; on fork pull requests without write access, the comment is skipped without failing the job.
 - `rpc-url` is required for mainnet. Do not put an API key in a public workflow file; store the URL in a repository secret and pass it as `rpc-url: ${{ secrets.SOROBAN_RPC_URL }}`.
 
 ## Keeping the Action up to date
