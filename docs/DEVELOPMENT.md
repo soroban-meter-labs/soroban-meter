@@ -27,7 +27,7 @@ Run all three before you open a pull request. CI runs them too.
 | --- | --- |
 | `npm run lint` | Syntax-checks every `.js` and `.mjs` file |
 | `npm test` | Runs every test with Node's built-in runner |
-| `npm run check:docs` | Checks that each package has a docs page and that relative links in the README, CONTRIBUTING, ISSUES, ROADMAP and `docs/` point to real files |
+| `npm run check:docs` | Checks that each package has a docs page and that relative links and heading anchors in the README, CONTRIBUTING, ISSUES, ROADMAP and `docs/` point to real files and headings |
 
 Run part of the tests:
 
