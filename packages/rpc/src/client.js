@@ -74,7 +74,7 @@ async function attemptOnce({ url, body, timeoutMs, fetchImpl }) {
   try {
     raw = await response.text();
   } catch (cause) {
-    throw rpcError(`failed to read RPC response body: ${cause.message}`, { status: response.status });
+    throw rpcError(`failed to read RPC response body: ${cause.message}`, { status: response.status, retryable: true });
   }
   let payload;
   try {
@@ -96,7 +96,8 @@ async function attemptOnce({ url, body, timeoutMs, fetchImpl }) {
 
 /**
  * Send one JSON-RPC request and return its `result`.
- * Network errors, timeouts, HTTP 429 and HTTP 5xx are retried with exponential backoff and jitter.
+ * Network errors, also while the response body is read, timeouts, HTTP 429 and HTTP 5xx are retried with exponential
+ * backoff and jitter.
  *
  * @param {string} method
  * @param {object} params

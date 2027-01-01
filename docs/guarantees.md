@@ -48,8 +48,8 @@ node --test --test-name-pattern="nothing|in common" packages/cli/test/diff-nothi
 
 13. **Wrong input is told apart from a regression.** A bad option, a missing file or an invalid file exits with code 2, never 1.
     Tests: *meter run exits 2 on an unknown option* (and the same for `show` and `diff`) in [`unknown-option.test.js`](../packages/cli/test/unknown-option.test.js), *a missing report file is a usage error that names the file* in [`cli.test.js`](../packages/cli/test/cli.test.js).
-14. **Temporary network problems are retried, and permanent ones are not.** Timeouts, HTTP 429 and HTTP 5xx are retried a limited number of times.
-    Tests: *retries HTTP 503 and then succeeds*, *retries HTTP 429 and then succeeds*, *gives up after the configured number of retries* and *does not retry HTTP 400* in [`client.test.js`](../packages/rpc/test/client.test.js).
+14. **Temporary network problems are retried, and permanent ones are not.** Timeouts, connections that drop, HTTP 429 and HTTP 5xx are retried a limited number of times.
+    Tests: *retries HTTP 503 and then succeeds*, *retries HTTP 429 and then succeeds*, *retries when reading the response body fails, and a later attempt can succeed*, *gives up after the configured number of retries* and *does not retry HTTP 400* in [`client.test.js`](../packages/rpc/test/client.test.js).
 15. **There are no runtime dependencies.** The packages need only Node and each other.
     Test: *every package, the changelog and the install page have the same version* in [`version.test.js`](../packages/cli/test/version.test.js). It allows only dependencies with this project's own version number, so it fails when somebody adds an outside package with any other version.
 

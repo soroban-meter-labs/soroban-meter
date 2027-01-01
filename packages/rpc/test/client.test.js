@@ -231,3 +231,40 @@ test('throws a non-retryable RpcError when the JSON response is not an object', 
     assert.equal(requests.length, 1);
   }
 });
+
+test('retries when reading the response body fails, and a later attempt can succeed', async () => {
+  let calls = 0;
+  const fetchImpl = async () => {
+    calls += 1;
+    return {
+      ok: true,
+      status: 200,
+      text: async () => {
+        if (calls === 1) throw new Error('socket hang up');
+        return JSON.stringify({ jsonrpc: '2.0', id: 1, result: { latestLedger: 4 } });
+      },
+    };
+  };
+  const result = await simulateTransaction({ rpcUrl, transaction: 'AAAA', retries: 1, retryDelayMs: 1, fetchImpl });
+  assert.equal(result.latestLedger, 4);
+  assert.equal(calls, 2);
+});
+
+test('gives up with the body read error after the configured retries', async () => {
+  let calls = 0;
+  const fetchImpl = async () => {
+    calls += 1;
+    return {
+      ok: true,
+      status: 200,
+      text: async () => {
+        throw new Error('socket hang up');
+      },
+    };
+  };
+  await assert.rejects(
+    simulateTransaction({ rpcUrl, transaction: 'AAAA', retries: 2, retryDelayMs: 1, fetchImpl }),
+    (err) => err instanceof RpcError && /failed to read RPC response body: socket hang up/.test(err.message) && err.retryable,
+  );
+  assert.equal(calls, 3);
+});
